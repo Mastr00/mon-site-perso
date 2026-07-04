@@ -91,6 +91,19 @@ export default function Footer() {
               {t.footer.by} <span className="font-mono font-medium text-cyber-accent">Mehdi</span>
             </div>
           </div>
+
+          {/* Liens légaux */}
+          <div className="mt-6 pt-6 border-t border-cyber-200 dark:border-cyber-900 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-cyber-500">
+            <Link href="/mentions-legales" className="hover:text-cyber-accent transition-colors">
+              Mentions légales
+            </Link>
+            <Link
+              href="/politique-confidentialite"
+              className="hover:text-cyber-accent transition-colors"
+            >
+              Politique de confidentialité
+            </Link>
+          </div>
         </div>
       </footer>
     </>

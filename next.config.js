@@ -1,3 +1,20 @@
+// Content Security Policy. 'unsafe-inline' is required for Next.js hydration and
+// styled-jsx; scripts/connections are otherwise limited to first-party + the
+// third parties the app actually talks to (Vercel analytics, Supabase, Formspree).
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: https:",
+  "font-src 'self' data:",
+  "connect-src 'self' https://*.supabase.co https://vitals.vercel-insights.com https://formspree.io",
+  "form-action 'self' https://formspree.io",
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+  'upgrade-insecure-requests',
+].join('; ');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -6,6 +23,10 @@ const nextConfig = {
       {
         source: '/:path*',
         headers: [
+          {
+            key: 'Content-Security-Policy',
+            value: contentSecurityPolicy,
+          },
           {
             key: 'Strict-Transport-Security',
             value: 'max-age=63072000; includeSubDomains; preload',

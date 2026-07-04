@@ -14,5 +14,11 @@ export async function requireAdmin(req: NextApiRequest, res: NextApiResponse): P
     res.status(403).json({ error: 'Forbidden' });
     return false;
   }
+  // Defense in depth: refuse an account whose email address isn't verified by
+  // the identity provider, so a matching-but-unverified email can't grant admin.
+  if (session.user.email_verified === false) {
+    res.status(403).json({ error: 'Forbidden' });
+    return false;
+  }
   return true;
 }

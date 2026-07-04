@@ -18,12 +18,15 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         .select('*')
         .eq('published', true)
         .order('display_order', { ascending: true });
-      if (error) return res.status(500).json({ error: error.message });
+      if (error) {
+        console.error('[GET /api/projects]', error.message);
+        return res.status(500).json({ error: 'Internal server error' });
+      }
       return res.status(200).json({ projects: (data as ProjectRow[]).map(rowToProject) });
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
       console.error('[GET /api/projects]', msg);
-      return res.status(500).json({ error: msg });
+      return res.status(500).json({ error: 'Internal server error' });
     }
   }
 

@@ -274,7 +274,12 @@ export const getServerSideProps = withPageAuthRequired({
   async getServerSideProps(ctx) {
     const session = await getSession(ctx.req, ctx.res);
     const adminEmail = process.env.ADMIN_EMAIL;
-    if (!session?.user || !adminEmail || session.user.email !== adminEmail) {
+    if (
+      !session?.user ||
+      !adminEmail ||
+      session.user.email !== adminEmail ||
+      session.user.email_verified === false
+    ) {
       return {
         redirect: { destination: '/', permanent: false },
       };
