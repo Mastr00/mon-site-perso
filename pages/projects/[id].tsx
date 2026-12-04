@@ -52,16 +52,13 @@ export default function ProjectDetail({ project }: { project: Project }) {
   const projectImage = project.image.startsWith('http')
     ? project.image
     : `https://mmsa.app${project.image}`;
-  const seoDescription =
-    `${descStr} Projet de Mehdi Mamdouh en électronique, IoT, systèmes embarqués et web à Nice.`.slice(
-      0,
-      160
-    );
+  const seoDescription = descStr || projectText(project.desc, locale);
 
   return (
     <>
       <SEO
-        title={`${cleanTitle} - Projet technique de Mehdi Mamdouh`}
+        title={`${cleanTitle} – Mehdi Mamdouh`}
+        locale={locale}
         description={seoDescription}
         image={project.image}
         url={projectUrl}

@@ -34,7 +34,7 @@ export async function getStaticProps() {
 }
 
 export default function Portfolio({ projects }: { projects: Project[] }) {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const { query } = useRouter();
   const category = readCategory(query.categorie);
   const labels = {
@@ -47,21 +47,7 @@ export default function Portfolio({ projects }: { projects: Project[] }) {
 
   return (
     <>
-      <SEO
-        title="Projets électronique, IoT, ESP32 & web - Mehdi Mamdouh"
-        description="Projets de Mehdi Mamdouh à Nice : électronique, IoT, ESP32, systèmes embarqués, robotique, cybersécurité, Python, C/C++, React et Next.js."
-        keywords={[
-          'projets Mehdi Mamdouh',
-          'portfolio électronique Nice',
-          'portfolio electronique Nice',
-          'projets IoT ESP32',
-          'systèmes embarqués ESP32',
-          'systemes embarques ESP32',
-          'robotique OpenCV',
-          'projets C++ Python',
-          'developpeur React Next.js Nice',
-        ]}
-      />
+      <SEO {...t.seo.portfolio} locale={locale} />
 
       <section className="page-width archive">
         <header className="page-heading">
@@ -84,7 +70,9 @@ export default function Portfolio({ projects }: { projects: Project[] }) {
           </nav>
           <p className="results-count" role="status">
             {filteredProjects.length}{' '}
-            {filteredProjects.length === 1 ? t.portfolio.result : t.portfolio.results}
+            {(locale === 'fr' ? filteredProjects.length <= 1 : filteredProjects.length === 1)
+              ? t.portfolio.result
+              : t.portfolio.results}
           </p>
         </div>
         <div className="work-grid">

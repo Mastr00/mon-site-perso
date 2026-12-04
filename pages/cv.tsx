@@ -1,30 +1,15 @@
 import Image from 'next/image';
-import { Printer } from 'lucide-react';
+import Link from 'next/link';
+import { Download, Printer } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import SEO from '../components/SEO';
 
 export default function CV() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
 
   return (
     <>
-      <SEO
-        title="CV Mehdi Mamdouh - Étudiant électronique & IoT à Nice"
-        description="CV de Mehdi Mamdouh, étudiant en électronique à l'Université Côte d'Azur à Nice, expérience FabLab, IoT, systèmes embarqués, C/C++, Python et fabrication numérique."
-        keywords={[
-          'CV Mehdi Mamdouh',
-          'Mehdi Mamdouh CV',
-          'étudiant électronique Université Côte d Azur',
-          'etudiant electronique Universite Cote d Azur',
-          'FabLab UniCA',
-          'fabrication numérique Nice',
-          'fabrication numerique Nice',
-          'compétences électronique IoT',
-          'competences electronique IoT',
-          'C++ Python VHDL',
-        ]}
-        type="profile"
-      />
+      <SEO {...t.seo.cv} locale={locale} type="profile" />
 
       <article className="page-width resume">
         <header className="resume-header">
@@ -37,10 +22,16 @@ export default function CV() {
         </header>
         <div className="resume-intro">
           <p>{t.cv.bio}</p>
-          <button type="button" className="text-link" onClick={() => window.print()}>
-            <Printer size={16} />
-            {t.cv.download}
-          </button>
+          <div className="resume-actions">
+            <a className="text-link" href={`/cv/mehdi-mamdouh-${locale}.pdf`} download>
+              <Download size={16} aria-hidden="true" />
+              {t.cv.download}
+            </a>
+            <button type="button" className="text-link" onClick={() => window.print()}>
+              <Printer size={16} aria-hidden="true" />
+              {t.cv.print}
+            </button>
+          </div>
         </div>
         <div className="resume-columns">
           <div>
@@ -73,21 +64,6 @@ export default function CV() {
                 </div>
               ))}
             </section>
-            {[
-              { title: t.cv.technicalProjects, projects: t.cv.technicalProjectsList },
-              { title: t.cv.academicProjects, projects: t.cv.academicProjectsList },
-            ].map((group) => (
-              <section key={group.title}>
-                <h2>{group.title}</h2>
-                {group.projects.map((project) => (
-                  <div key={project.title}>
-                    <h3>{project.title}</h3>
-                    <p>{project.desc}</p>
-                    <p className="date-line">{project.tags.join(' · ')}</p>
-                  </div>
-                ))}
-              </section>
-            ))}
           </div>
           <aside>
             <section>
@@ -96,8 +72,12 @@ export default function CV() {
                 <a className="text-link" href="mailto:mehdimamdouh20@gmail.com">
                   mehdimamdouh20@gmail.com
                 </a>
-                <span>06000 Nice</span>
+                <span>06000 Nice · {t.cv.licenseType}</span>
                 <span>
+                  <a className="text-link" href="https://mmsa.app">
+                    mmsa.app
+                  </a>
+                  {' · '}
                   <a
                     className="text-link"
                     href="https://github.com/Mastr00"
@@ -109,7 +89,7 @@ export default function CV() {
                   ·{' '}
                   <a
                     className="text-link"
-                    href="https://www.linkedin.com/in/mehdi-mamdouh-8493162b3/"
+                    href="https://www.linkedin.com/in/mehdi-mamdouh/"
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -130,14 +110,6 @@ export default function CV() {
               </dl>
             </section>
             <section>
-              <h2>{t.cv.machines}</h2>
-              <ul>
-                {t.cv.machinesList.map((s) => (
-                  <li key={s}>{s}</li>
-                ))}
-              </ul>
-            </section>
-            <section>
               <h2>{t.cv.languages}</h2>
               <dl>
                 {t.cv.languagesList.map((l) => (
@@ -149,16 +121,11 @@ export default function CV() {
               </dl>
             </section>
             <section>
-              <h2>{t.cv.qualities}</h2>
-              <p>{t.cv.qualitiesList.join(' · ')}</p>
-            </section>
-            <section>
               <h2>{t.cv.interests}</h2>
               <p>{t.cv.interestsList}</p>
-            </section>
-            <section>
-              <h2>{t.cv.license}</h2>
-              <p>{t.cv.licenseType}</p>
+              <Link className="text-link resume-project-link" href="/portfolio">
+                {t.home.heroBtn}
+              </Link>
             </section>
           </aside>
         </div>

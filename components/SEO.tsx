@@ -1,41 +1,26 @@
 import Head from 'next/head';
+import { fr } from '../locales/fr';
+import { en } from '../locales/en';
+import type { Locale } from '../types';
 import { useRouter } from 'next/router';
 
 const SITE_URL = 'https://mmsa.app';
-const DEFAULT_TITLE = 'Mehdi Mamdouh - Électronique, IoT & cybersécurité à Nice';
-const DEFAULT_DESCRIPTION =
-  'Portfolio de Mehdi Mamdouh, étudiant en électronique à Nice, développeur IoT, systèmes embarqués, ESP32, C/C++, Python et web moderne.';
 const DEFAULT_KEYWORDS = [
   'Mehdi Mamdouh',
-  'Mehdi Mamdouh Nice',
-  'électronique Nice',
-  'electronique Nice',
-  'étudiant électronique Nice',
-  'etudiant electronique Nice',
-  'développeur IoT Nice',
-  'developpeur IoT Nice',
+  'Polytech Nice Sophia',
+  'électronique',
   'systèmes embarqués',
-  'systemes embarques',
-  'cybersécurité',
-  'cybersecurite',
   'ESP32',
   'Arduino',
   'C++',
   'Python',
   'OpenCV',
-  'FabLab Nice',
-  'Université Côte d Azur',
-  'Universite Cote d Azur',
-  'portfolio électronique',
-  'portfolio electronique',
-  'portfolio IoT',
-  'developpeur web Next.js',
-  'React',
-  'MMSA',
-  'mmsa.app',
+  'FabLab UniCA',
+  'IoT',
 ];
 
 type SEOProps = {
+  locale?: Locale;
   title?: string;
   description?: string;
   image?: string;
@@ -55,8 +40,9 @@ function uniqueKeywords(keywords: string[]): string[] {
 }
 
 export default function SEO({
-  title = DEFAULT_TITLE,
-  description = DEFAULT_DESCRIPTION,
+  locale = 'fr',
+  title,
+  description,
   image,
   url,
   keywords = [],
@@ -64,6 +50,10 @@ export default function SEO({
   structuredData = [],
 }: SEOProps) {
   const router = useRouter();
+  const copy = locale === 'fr' ? fr : en;
+  const languageTag = locale === 'fr' ? 'fr-FR' : 'en-GB';
+  title ??= copy.seo.home.title;
+  description ??= copy.seo.home.description;
   const canonicalUrl = url || `${SITE_URL}${router.asPath.split('?')[0]}`;
   const fullTitle = title.includes('Mehdi') ? title : `${title} - Mehdi Mamdouh`;
   const ogImage =
@@ -83,8 +73,8 @@ export default function SEO({
         familyName: 'Mamdouh',
         url: SITE_URL,
         image: `${SITE_URL}/images/profile.jpeg`,
-        jobTitle: 'Étudiant en électronique, développeur IoT et systèmes embarqués',
-        description: DEFAULT_DESCRIPTION,
+        jobTitle: copy.cv.subtitle,
+        description: copy.seo.home.description,
         email: 'mailto:mehdimamdouh20@gmail.com',
         homeLocation: {
           '@type': 'Place',
@@ -99,10 +89,10 @@ export default function SEO({
         },
         affiliation: {
           '@type': 'EducationalOrganization',
-          name: "Université Côte d'Azur",
+          name: 'Polytech Nice Sophia',
           address: {
             '@type': 'PostalAddress',
-            addressLocality: 'Nice',
+            addressLocality: 'Sophia Antipolis',
             addressCountry: 'FR',
           },
         },
@@ -121,20 +111,17 @@ export default function SEO({
           'FabLab',
           'Fabrication numérique',
         ],
-        sameAs: [
-          'https://github.com/Mastr00',
-          'https://www.linkedin.com/in/mehdi-mamdouh-8493162b3/',
-        ],
+        sameAs: ['https://github.com/Mastr00', 'https://www.linkedin.com/in/mehdi-mamdouh/'],
         mainEntityOfPage: SITE_URL,
       },
       {
         '@type': 'WebSite',
         '@id': `${SITE_URL}/#website`,
-        name: 'Mehdi Mamdouh - Portfolio électronique & IoT',
+        name: 'Mehdi Mamdouh',
         alternateName: ['MMSA', 'mmsa.app', 'Portfolio Mehdi Mamdouh'],
         url: SITE_URL,
-        inLanguage: 'fr-FR',
-        description: DEFAULT_DESCRIPTION,
+        inLanguage: ['fr-FR', 'en-GB'],
+        description: copy.seo.home.description,
         publisher: {
           '@id': `${SITE_URL}/#mehdi-mamdouh`,
         },
@@ -145,7 +132,7 @@ export default function SEO({
         url: canonicalUrl,
         name: fullTitle,
         description,
-        inLanguage: 'fr-FR',
+        inLanguage: languageTag,
         isPartOf: {
           '@id': `${SITE_URL}/#website`,
         },
@@ -184,7 +171,7 @@ export default function SEO({
       <meta property="og:image" content={absoluteImage} />
       <meta property="og:image:alt" content={fullTitle} />
       <meta property="og:site_name" content="Mehdi Mamdouh - MMSA.app" />
-      <meta property="og:locale" content="fr_FR" />
+      <meta property="og:locale" content={languageTag.replace('-', '_')} />
 
       <meta property="twitter:card" content="summary_large_image" />
       <meta property="twitter:url" content={canonicalUrl} />

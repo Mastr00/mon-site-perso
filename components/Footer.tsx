@@ -47,14 +47,10 @@ export default function Footer() {
             <a href="https://github.com/Mastr00" target="_blank" rel="noreferrer">
               GitHub
             </a>
-            <a
-              href="https://www.linkedin.com/in/mehdi-mamdouh-8493162b3/"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href="https://www.linkedin.com/in/mehdi-mamdouh/" target="_blank" rel="noreferrer">
               LinkedIn
             </a>
-            <a href="mailto:mehdimamdouh20@gmail.com">Email</a>
+            <a href="mailto:mehdimamdouh20@gmail.com">{t.footer.email}</a>
           </div>
           <div>
             <Link href="/mentions-legales">{t.footer.legal}</Link>

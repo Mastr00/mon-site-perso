@@ -10,7 +10,7 @@ export default function handler(req) {
     const title = searchParams.get('title')?.slice(0, 100) || 'Mehdi Mamdouh';
     const subtitle =
       searchParams.get('subtitle')?.slice(0, 120) ||
-      'Étudiant en électronique à Nice, IoT, systèmes embarqués & cybersécurité';
+      'Élève ingénieur en électronique et systèmes embarqués à Polytech Nice Sophia';
 
     return new ImageResponse(
       <div
@@ -88,7 +88,7 @@ export default function handler(req) {
           }}
         >
           <span>Mehdi Mamdouh - Nice, France</span>
-          <span>Électronique | IoT | Cybersécurité</span>
+          <span>Électronique | Systèmes embarqués</span>
         </div>
       </div>,
       {

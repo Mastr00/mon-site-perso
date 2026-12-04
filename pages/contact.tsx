@@ -10,27 +10,14 @@ type ContactField = (typeof fields)[number];
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export default function Contact() {
   const [state, handleSubmit] = useForm('xzddapgr');
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const [touched, setTouched] = useState<Partial<Record<ContactField, boolean>>>({});
   const [values, setValues] = useState({ name: '', email: '', subject: '', message: '' });
   const isInvalid = (field: ContactField) =>
     !values[field].trim() || (field === 'email' && !emailPattern.test(values.email.trim()));
   return (
     <>
-      <SEO
-        title="Contact Mehdi Mamdouh - Électronique, IoT & projets à Nice"
-        description="Contacter Mehdi Mamdouh à Nice pour une opportunité, une collaboration technique ou un projet en électronique, IoT, systèmes embarqués, cybersécurité ou web."
-        keywords={[
-          'contact Mehdi Mamdouh',
-          'Mehdi Mamdouh email',
-          'collaboration électronique Nice',
-          'collaboration electronique Nice',
-          'projet IoT Nice',
-          'developpeur IoT contact',
-          'systèmes embarqués Nice',
-          'systemes embarques Nice',
-        ]}
-      />
+      <SEO {...t.seo.contact} locale={locale} />
       {state.succeeded ? (
         <section className="page-width contact-success page-heading" role="status">
           <h1>{t.contact.successTitle}</h1>

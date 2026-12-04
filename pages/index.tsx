@@ -30,29 +30,10 @@ export async function getStaticProps() {
 }
 
 export default function Home({ trail, selection }: HomeProps) {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   return (
     <>
-      <SEO
-        title="Mehdi Mamdouh - Étudiant électronique, IoT & cybersécurité à Nice"
-        description="Portfolio de Mehdi Mamdouh, étudiant en électronique à Nice, passionné par l'IoT, les systèmes embarqués, la cybersécurité, ESP32, C/C++, Python et le web moderne."
-        keywords={[
-          'Mehdi Mamdouh électronique',
-          'Mehdi Mamdouh electronique',
-          'Mehdi Mamdouh cybersécurité',
-          'Mehdi Mamdouh cybersecurite',
-          'Mehdi Mamdouh IoT',
-          'étudiant électronique Nice',
-          'etudiant electronique Nice',
-          'développeur systèmes embarqués Nice',
-          'developpeur systemes embarques Nice',
-          'portfolio Mehdi Mamdouh',
-          'ESP32 Nice',
-          'FabLab Université Côte d Azur',
-          'FabLab Universite Cote d Azur',
-        ]}
-        type="profile"
-      />
+      <SEO {...t.seo.home} locale={locale} type="profile" />
       <div className="page-width">
         <section className="intro" aria-labelledby="intro-name">
           <div className="intro-copy">

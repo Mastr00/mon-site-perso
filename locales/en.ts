@@ -1,11 +1,32 @@
 import type { Translations } from '../types';
 
 export const en: Translations = {
+  seo: {
+    home: {
+      title: 'Mehdi Mamdouh – Electronics and embedded systems',
+      description:
+        'I study electronics and embedded systems at Polytech Nice Sophia. My ESP32 builds include a cycling GPS and a weather station.',
+    },
+    cv: {
+      title: 'Mehdi Mamdouh – Engineering student CV',
+      description:
+        'Electronics and embedded systems student seeking a job alongside my studies. Experience in hospitality, retail and managing the UniCA FabLab.',
+    },
+    portfolio: {
+      title: 'Mehdi Mamdouh – Electronics and embedded systems projects',
+      description:
+        'My electronics, robotics and web projects, with prototype photos, hardware details and source code.',
+    },
+    contact: {
+      title: 'Contact Mehdi Mamdouh',
+      description: 'Get in touch about a student job, one of my builds or an idea for a project.',
+    },
+  },
   // Navigation
   nav: {
     home: 'Home',
     portfolio: 'Projects',
-    cv: 'Resume',
+    cv: 'CV',
     blog: 'Blog',
     contact: 'Contact',
     dashboard: 'Dashboard',
@@ -21,7 +42,7 @@ export const en: Translations = {
   home: {
     discipline: 'Electronics & embedded systems',
     intro:
-      'I study electronics in Nice, France. At the FabLab and on my workbench, I build things with the ESP32, from a cycling GPS to a weather station.',
+      'I study electronics and embedded systems at Polytech Nice Sophia. On my workbench, I’ve built a cycling GPS and a weather station using the ESP32.',
     heroBtn: 'See my projects',
     contactBtn: 'Get in touch',
     trailCaption: 'Breadboard prototype',
@@ -49,7 +70,7 @@ export const en: Translations = {
     enlarge: 'Enlarge photo',
     closePhoto: 'Close photo',
     notFound: 'Project not found',
-    demo: 'Presentation / Demo',
+    demo: 'View demo',
     photoUnavailable: 'Photo unavailable',
     filterLabel: 'Filter projects',
     embedded: 'Embedded',
@@ -59,7 +80,7 @@ export const en: Translations = {
   contact: {
     title: 'Get in touch',
     subtitle:
-      'If you have a question about a build or an idea for a project together, send me a message.',
+      'Get in touch about a student job, a question about one of my builds or an idea for a project.',
     nameLabel: 'Your name',
     namePlaceholder: 'Your name',
     nameRequired: 'Name is required.',
@@ -80,118 +101,105 @@ export const en: Translations = {
   },
   // CV
   cv: {
-    download: 'Print / save as PDF',
-    born: 'Born on',
-    studentDesc: 'Electronics Student & Tech Enthusiast',
-    subtitle: 'Electronics student in Nice, France',
-    bio: 'I study electronics at Université Côte d’Azur. I spent three years at FabLab UniCA teaching people to use digital fabrication tools and maintaining the machines. My own projects involve robotics, computer vision and connected sensors.',
-    skills: 'Technical Skills',
+    download: 'Download CV (PDF)',
+    print: 'Print',
+    subtitle: 'Engineering student at Polytech Nice Sophia',
+    bio: 'I’m in the first year of the engineering programme in electronics and embedded systems. I’m looking for a student job that fits around my classes. I have experience in customer service and sales, work night shifts in room service in Cannes and manage the UniCA FabLab in Nice.',
+    skills: 'Skills',
     languages: 'Languages',
     interests: 'Interests',
-    interestsList: 'Photography, Cycling, Painting',
-    license: 'License',
-    licenseType: 'Class B',
+    interestsList: 'Photography, cycling, painting and building connected devices.',
+    licenseType: 'Category B driving licence',
     experience: 'Work experience',
     education: 'Education',
-    machines: 'Hardware & Machines',
-    machinesTitle: 'Digital Manufacturing Expertise:',
-    machinesDesc: 'Complete mastery of manufacturing processes:',
-    qualities: 'Qualities',
-    technicalProjects: 'Technical Projects',
-    academicProjects: 'Academic Projects',
-    machinesList: [
-      'CNC (Milling, calibration)',
-      '3D Printing (FDM, SLA)',
-      'Laser Cutting & Engraving',
-    ],
-    qualitiesList: [
-      'Autonomy & curiosity',
-      'Team spirit',
-      'Adaptability',
-      'Communication',
-      'Organizational skills',
-    ],
     skillCategories: [
-      { category: 'Languages', items: 'C/C++ · Python · VHDL · Assembly' },
-      { category: 'Web', items: 'HTML/CSS/JS · Next.js · React' },
-      { category: 'Embedded/IoT', items: 'ESP32 · Arduino · MQTT' },
-      { category: 'Tools', items: 'Git · Linux · PlatformIO' },
-      { category: 'CAD/CAM', items: 'Fusion 360 · G-code' },
-      { category: 'Office', items: 'Microsoft Office' },
+      {
+        category: 'Customer service',
+        items: 'Welcoming guests, room service, sales advice and handling special requests.',
+      },
+      {
+        category: 'Digital fabrication',
+        items: 'Fusion 360, 3D printing, CNC machining and laser cutting.',
+      },
+      { category: 'Programming', items: 'C/C++, Python, HTML, CSS and JavaScript.' },
+      { category: 'Office software', items: 'Word, Excel and PowerPoint.' },
+      {
+        category: 'Personal skills',
+        items: 'Adaptability, organisation, communication, independence and punctuality.',
+      },
     ],
     languagesList: [
-      { name: 'Arabic', level: 'Native' },
+      { name: 'Arabic', level: 'Native language' },
       { name: 'French', level: 'C2' },
       { name: 'English', level: 'B2' },
     ],
     experiences: [
       {
-        role: 'FabLab Manager / Supervisor',
-        company: "FabLab UNICA — Université Côte d'Azur",
-        location: 'Nice',
-        period: '2023 – 2026',
+        role: 'Night room service',
+        company: 'Hôtel Martinez',
+        location: 'Cannes',
+        period: 'Since 2024',
         tasks: [
-          'Full FabLab management: reception, planning, supervision',
-          'Training users on CNC machines, 3D printers (FDM, SLA) and laser cutters',
-          'Designing and manufacturing parts with Autodesk Fusion 360 and G-code',
-          'Preventive and corrective maintenance of all equipment',
-          'Mentoring student projects and technical support',
-          'STMicroelectronics training on NUCLEO-N657X0-Q board',
-          'Technology watch and continuous process improvement',
+          'Prepare orders and deliver them to guest rooms, following hygiene and safety procedures.',
+          'Handle special requests and take guests’ food allergies into account.',
+        ],
+      },
+      {
+        role: 'FabLab manager',
+        company: 'FabLab UniCA · Université Côte d’Azur',
+        location: 'Nice',
+        period: 'Since 2023',
+        tasks: [
+          'Welcome visitors, schedule workshop sessions and supervise the space.',
+          'Train users in CNC machining, 3D printing (FDM and SLA) and laser cutting.',
+          'Maintain and repair equipment, check workshop safety and help students with their projects.',
+        ],
+      },
+      {
+        role: 'Guest services',
+        company: 'K.T.I. Voyages',
+        location: 'Casablanca and Marrakech',
+        period: '2022',
+        tasks: [
+          'Welcomed travellers at Casablanca and Marrakech airports and helped with transport and accommodation.',
+          'Coordinated guides and arranged transport.',
+        ],
+      },
+      {
+        role: 'Sales assistant',
+        company: 'Grand Comptoir',
+        location: 'Tangier',
+        period: '2022',
+        tasks: [
+          'Received deliveries, tracked stock and liaised with suppliers.',
+          'Advised customers and handled sales.',
         ],
       },
     ],
     educationList: [
       {
-        degree: '2nd Year — BSc Electronic Engineering',
-        school: "Université Côte d'Azur",
-        year: '2024 – 2025',
+        degree: 'Engineering programme in electronics and embedded systems, year 1',
+        school: 'Polytech Nice Sophia',
+        year: '2026–2027',
+        location: 'Sophia Antipolis',
+      },
+      {
+        degree: 'Undergraduate studies in electronics, year 2',
+        school: 'Université Côte d’Azur',
+        year: '2024–2026',
         location: 'Nice',
       },
       {
-        degree: '1st Year — BSc Science & Technology',
-        school: "Université Côte d'Azur",
-        year: '2023 – 2024',
+        degree: 'Undergraduate studies in science and technology, year 1',
+        school: 'Université Côte d’Azur',
+        year: '2023–2024',
         location: 'Nice',
-      },
-    ],
-    technicalProjectsList: [
-      {
-        title: 'IoT Connected Weather Station',
-        desc: 'Autonomous weather station with GPS geolocation and time synchronization. Real-time environmental monitoring with OLED display.',
-        tags: ['ESP32-S3', 'C++', 'GPS', 'OLED', 'IoT'],
-      },
-      {
-        title: 'TrailNav GPS Companion',
-        desc: 'Open-source alternative to commercial GPS computers (like Garmin Edge) for trail running and cycling, giving total control over data.',
-        tags: ['ESP32-S3', 'C++', 'GPS', '6-Axis IMU', 'TFT SPI', 'SD'],
-      },
-      {
-        title: 'Fall Guard — Fall Detection',
-        desc: 'Smart safety system for isolated individuals. Fall detection through motion analysis and geolocated SOS alerts.',
-        tags: ['C++', 'Accelerometer', 'GPS', 'Safety'],
-      },
-      {
-        title: 'IA-Cam — Face Tracking Robot',
-        desc: 'Robot capable of detecting and tracking a face in real-time using computer vision. Servomotor control for smooth and autonomous tracking.',
-        tags: ['ESP32-CAM', 'Python', 'OpenCV', 'IoT'],
-      },
-      {
-        title: 'LSB Steganography on WAV Files',
-        desc: 'C program for hiding data within WAV audio files using Least Significant Bit (LSB) modification.',
-        tags: ['C', 'Signal Processing', 'Audio'],
-      },
-    ],
-    academicProjectsList: [
-      {
-        title: '4WD Autonomous Robot — Bluetooth Control',
-        desc: 'Design and assembly of an autonomous robot on a 4WD chassis. Implementation of remote Bluetooth control for navigation and driving.',
-        tags: ['Arduino', 'Bluetooth', '4WD', 'C++'],
       },
     ],
   },
   // Footer
   footer: {
+    email: 'Email',
     rights: 'All rights reserved.',
     by: 'by',
     easterEggTitle: 'Well done!',

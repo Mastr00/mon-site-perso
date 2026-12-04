@@ -27,12 +27,11 @@ export default function Custom500() {
         </div>
 
         <h2 className="text-2xl md:text-3xl font-bold font-mono text-cyber-950 dark:text-cyber-100 mb-4">
-          Une erreur serveur est survenue
+          Le serveur a rencontré un problème
         </h2>
 
         <p className="text-cyber-500 dark:text-cyber-400 max-w-md mx-auto mb-10 leading-relaxed">
-          Quelque chose a planté côté serveur. Réessaie dans un instant — si ça persiste, c&apos;est
-          probablement un bug et je serai notifié.
+          La page n’a pas pu se charger. Réessaie dans un instant.
         </p>
 
         <div className="flex flex-wrap justify-center gap-3">

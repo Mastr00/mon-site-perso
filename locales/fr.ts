@@ -1,4 +1,26 @@
 export const fr = {
+  seo: {
+    home: {
+      title: 'Mehdi Mamdouh – Électronique et systèmes embarqués',
+      description:
+        'Je suis élève ingénieur à Polytech Nice Sophia. Sur mon établi, je construis des appareils à base d’ESP32, du compteur GPS pour le vélo à la station météo.',
+    },
+    cv: {
+      title: 'CV de Mehdi Mamdouh – Élève ingénieur à Polytech Nice Sophia',
+      description:
+        'Élève ingénieur en électronique et systèmes embarqués à la recherche d’un emploi étudiant. Expérience en hôtellerie, en vente et au FabLab UniCA.',
+    },
+    portfolio: {
+      title: 'Projets de Mehdi Mamdouh – Électronique et systèmes embarqués',
+      description:
+        'Mes projets en électronique, en robotique et sur le Web, avec les photos des prototypes, le matériel et le code source.',
+    },
+    contact: {
+      title: 'Contacter Mehdi Mamdouh',
+      description:
+        'Tu peux me contacter pour une offre d’emploi étudiant, une question sur un montage ou une idée de projet.',
+    },
+  },
   // Navigation
   nav: {
     home: 'Accueil',
@@ -6,7 +28,7 @@ export const fr = {
     cv: 'CV',
     blog: 'Blog',
     contact: 'Contact',
-    dashboard: 'Dashboard',
+    dashboard: 'Tableau de bord',
     login: 'Se connecter',
     logout: 'Se déconnecter',
     navigation: 'Navigation principale',
@@ -17,13 +39,13 @@ export const fr = {
   },
   // Home Page
   home: {
-    discipline: 'Électronique & systèmes embarqués',
+    discipline: 'Électronique et systèmes embarqués',
     intro:
-      'J’étudie l’électronique à Nice. Au FabLab et sur mon établi, je construis des objets autour de l’ESP32, du compteur GPS à la station météo.',
+      'J’étudie l’électronique et les systèmes embarqués à Polytech Nice Sophia. Sur mon établi, j’ai construit un compteur GPS pour le vélo et une station météo autour de l’ESP32.',
     heroBtn: 'Voir mes projets',
     contactBtn: 'M’écrire',
     trailCaption: 'Prototype sur plaque d’essai',
-    screenNote: 'Écran TFT 2″',
+    screenNote: 'Écran TFT de 2 pouces',
     trailAlt:
       'Le montage TrailNav avec son écran, son antenne et ses fils de connexion sur une plaque d’essai.',
     selection: 'Quelques projets',
@@ -46,8 +68,8 @@ export const fr = {
     results: 'projets',
     enlarge: 'Agrandir la photo',
     closePhoto: 'Fermer la photo',
-    notFound: 'Projet non trouvé',
-    demo: 'Présentation / Démo',
+    notFound: 'Projet introuvable',
+    demo: 'Voir la démo',
     photoUnavailable: 'Photo indisponible',
     filterLabel: 'Filtrer les projets',
     embedded: 'Embarqué',
@@ -57,65 +79,54 @@ export const fr = {
   contact: {
     title: 'Écris-moi',
     subtitle:
-      'Si tu as une question sur un montage ou une idée de projet à faire ensemble, tu peux m’écrire ici.',
+      'Tu peux m’écrire pour une offre d’emploi étudiant, une question sur un montage ou une idée de projet.',
     nameLabel: 'Ton nom',
-    namePlaceholder: 'Votre nom',
-    nameRequired: 'Le nom est requis.',
+    namePlaceholder: 'Ton nom',
+    nameRequired: 'Indique ton nom.',
     emailLabel: 'Ton adresse e-mail',
-    emailInvalid: 'Adresse email invalide.',
+    emailInvalid: 'Vérifie ton adresse e-mail.',
     subjectLabel: 'Objet',
-    subjectPlaceholder: 'Objet de votre message',
-    subjectRequired: 'Le sujet est requis.',
+    subjectPlaceholder: 'Objet de ton message',
+    subjectRequired: 'Précise l’objet de ton message.',
     messageLabel: 'Ton message',
-    messagePlaceholder: 'Décrivez votre projet ou posez votre question...',
-    messageRequired: 'Le message est requis.',
+    messagePlaceholder: 'Décris ton projet ou pose ta question…',
+    messageRequired: 'Écris ton message avant de l’envoyer.',
     sendBtn: 'Envoyer le message',
-    sending: 'Envoi en cours...',
+    sending: 'Envoi en cours…',
     successTitle: 'Message envoyé !',
     successText: 'Merci pour ton message. Je te répondrai par e-mail.',
-    backHome: "Retour à l'accueil",
-    error: 'Une erreur est survenue. Veuillez réessayer.',
+    backHome: 'Retour à l’accueil',
+    error: 'L’envoi a échoué. Réessaie dans un instant.',
   },
   // CV
   cv: {
-    download: 'Imprimer / enregistrer en PDF',
-    born: 'Né le',
-    studentDesc: 'Étudiant en Électronique & Passionné Tech',
-    subtitle: 'Étudiant en électronique à Nice',
-    bio: 'J’étudie l’électronique à l’Université Côte d’Azur. Pendant trois ans au FabLab UniCA, j’ai formé les utilisateurs à la fabrication numérique et entretenu les machines. Mes projets personnels portent sur la robotique, la vision par ordinateur et les capteurs connectés.',
-    skills: 'Compétences techniques',
+    download: 'Télécharger le CV (PDF)',
+    print: 'Imprimer',
+    subtitle: 'Élève ingénieur à Polytech Nice Sophia',
+    bio: 'Je suis en première année du cycle ingénieur en électronique et systèmes embarqués. Je cherche un emploi étudiant compatible avec mes cours. J’ai travaillé dans l’accueil et la vente, et j’assure le service en chambre de nuit à Cannes. À Nice, je suis aussi responsable du FabLab UniCA.',
+    skills: 'Compétences',
     languages: 'Langues',
-    interests: 'Intérêts',
-    interestsList: 'Photographie, Cyclisme, Peinture',
-    license: 'Permis',
+    interests: 'Centres d’intérêt',
+    interestsList: 'Photographie, cyclisme, peinture et conception d’objets connectés.',
     licenseType: 'Permis B',
     experience: 'Expérience professionnelle',
     education: 'Formation',
-    machines: 'Matériel & Machines',
-    machinesTitle: 'Expertise Fabrication Numérique :',
-    machinesDesc: 'Maitrise complète des processus de fabrication :',
-    qualities: 'Qualités',
-    technicalProjects: 'Projets techniques',
-    academicProjects: 'Projets académiques',
-    machinesList: [
-      'CNC (Fraisage, réglage)',
-      'Impression 3D (FDM, SLA)',
-      'Découpe & Gravure Laser',
-    ],
-    qualitiesList: [
-      'Autonomie & curiosité',
-      "Esprit d'équipe",
-      'Adaptabilité',
-      'Communication',
-      "Capacités d'organisation",
-    ],
     skillCategories: [
-      { category: 'Langages', items: 'C/C++ · Python · VHDL · Assembleur' },
-      { category: 'Web', items: 'HTML/CSS/JS · Next.js · React' },
-      { category: 'Embarqué/IoT', items: 'ESP32 · Arduino · MQTT' },
-      { category: 'Outils', items: 'Git · Linux · PlatformIO' },
-      { category: 'DAO/FAO', items: 'Fusion 360 · G-code' },
-      { category: 'Bureautique', items: 'Microsoft Office' },
+      {
+        category: 'Relation client',
+        items:
+          'Accueil, service en chambre, conseil, vente et traitement des demandes particulières.',
+      },
+      {
+        category: 'Fabrication numérique',
+        items: 'Fusion 360, impression 3D, usinage CNC et découpe laser.',
+      },
+      { category: 'Programmation', items: 'C/C++, Python, HTML, CSS et JavaScript.' },
+      { category: 'Bureautique', items: 'Word, Excel et PowerPoint.' },
+      {
+        category: 'Savoir-être',
+        items: 'Autonomie, organisation, communication, ponctualité et capacité d’adaptation.',
+      },
     ],
     languagesList: [
       { name: 'Arabe', level: 'Langue maternelle' },
@@ -124,72 +135,71 @@ export const fr = {
     ],
     experiences: [
       {
-        role: 'FabLab Manager / Superviseur',
-        company: "FabLab UNICA — Université Côte d'Azur",
-        location: 'Nice',
-        period: '2023 – 2026',
+        role: 'Service en chambre de nuit',
+        company: 'Hôtel Martinez',
+        location: 'Cannes',
+        period: 'Depuis 2024',
         tasks: [
-          'Gestion complète du FabLab : accueil, planification, supervision',
-          'Formation des utilisateurs aux machines CNC, imprimantes 3D (FDM, SLA) et découpe laser',
-          'Conception et réalisation de pièces sur Autodesk Fusion 360 et programmation G-code',
-          "Maintenance préventive et curative de l'ensemble des équipements",
-          'Encadrement de projets étudiants et accompagnement technique',
-          'Formation STMicroelectronics sur carte NUCLEO-N657X0-Q',
-          'Veille technologique et amélioration continue des procédés de fabrication',
+          'Préparation et livraison des commandes en chambre dans le respect des règles d’hygiène et de sécurité.',
+          'Prise en compte des allergies alimentaires et des demandes particulières des clients.',
+        ],
+      },
+      {
+        role: 'Responsable du FabLab',
+        company: 'FabLab UniCA · Université Côte d’Azur',
+        location: 'Nice',
+        period: 'Depuis 2023',
+        tasks: [
+          'Accueil du public, organisation des créneaux et supervision de l’atelier.',
+          'Formation à l’usinage CNC, à l’impression 3D (FDM et SLA) et à la découpe laser.',
+          'Entretien et réparation des machines, vérification de la sécurité de l’atelier et accompagnement des projets étudiants.',
+        ],
+      },
+      {
+        role: 'Accueil des voyageurs',
+        company: 'K.T.I. Voyages',
+        location: 'Casablanca et Marrakech',
+        period: '2022',
+        tasks: [
+          'Accueil aux aéroports de Casablanca et de Marrakech et aide aux voyageurs pour les transports et l’hébergement.',
+          'Coordination des guides et organisation des transports.',
+        ],
+      },
+      {
+        role: 'Commercial et vendeur',
+        company: 'Grand Comptoir',
+        location: 'Tanger',
+        period: '2022',
+        tasks: [
+          'Réception des marchandises, suivi des stocks et échanges avec les fournisseurs.',
+          'Conseil aux clients et vente.',
         ],
       },
     ],
     educationList: [
       {
-        degree: '2e année Licence Électronique',
-        school: "Université Côte d'Azur",
-        year: '2024 – 2025',
+        degree: '1re année du cycle ingénieur en électronique et systèmes embarqués',
+        school: 'Polytech Nice Sophia',
+        year: '2026–2027',
+        location: 'Sophia Antipolis',
+      },
+      {
+        degree: '2e année de licence d’électronique',
+        school: 'Université Côte d’Azur',
+        year: '2024–2026',
         location: 'Nice',
       },
       {
-        degree: '1re année Licence Sciences et Technologies',
-        school: "Université Côte d'Azur",
-        year: '2023 – 2024',
+        degree: '1re année de licence en sciences et technologies',
+        school: 'Université Côte d’Azur',
+        year: '2023–2024',
         location: 'Nice',
-      },
-    ],
-    technicalProjectsList: [
-      {
-        title: 'Station Météo IoT Connectée',
-        desc: 'Station météo autonome avec géolocalisation GPS et synchronisation horaire. Surveillance environnementale en temps réel avec affichage OLED.',
-        tags: ['ESP32-S3', 'C++', 'GPS', 'OLED', 'IoT'],
-      },
-      {
-        title: 'TrailNav GPS Companion',
-        desc: 'Alternative open-source aux compteurs GPS commerciaux (type Garmin Edge) pour trail et cyclisme, offrant un contrôle total sur ses données.',
-        tags: ['ESP32-S3', 'C++', 'GPS', 'IMU 6-Axes', 'TFT SPI', 'SD'],
-      },
-      {
-        title: 'Fall Guard — Détection de Chutes',
-        desc: "Système de sécurité intelligent pour personnes isolées. Détection de chutes via analyse de mouvements et envoi d'alertes SOS géolocalisées.",
-        tags: ['C++', 'Accéléromètre', 'GPS', 'Sécurité'],
-      },
-      {
-        title: 'IA-Cam — Robot Suiveur de Visage',
-        desc: 'Robot capable de détecter et suivre un visage en temps réel grâce à la vision par ordinateur. Contrôle de servomoteurs pour un suivi fluide et autonome.',
-        tags: ['ESP32-CAM', 'Python', 'OpenCV', 'IoT'],
-      },
-      {
-        title: 'Stéganographie LSB sur Fichiers WAV',
-        desc: 'Programme en C permettant de dissimuler des données dans des fichiers audio WAV par modification des bits de poids faible (LSB).',
-        tags: ['C', 'Traitement du signal', 'Audio'],
-      },
-    ],
-    academicProjectsList: [
-      {
-        title: 'Robot Autonome 4WD — Contrôle Bluetooth',
-        desc: "Conception et réalisation d'un robot autonome sur châssis 4WD. Implémentation du contrôle à distance via Bluetooth pour la navigation et le pilotage.",
-        tags: ['Arduino', 'Bluetooth', '4WD', 'C++'],
       },
     ],
   },
   // Footer
   footer: {
+    email: 'E-mail',
     rights: 'Tous droits réservés.',
     by: 'par',
     easterEggTitle: 'Bien joué !',
@@ -201,8 +211,8 @@ export const fr = {
   // 404
   notFound: {
     title: 'Page introuvable',
-    subtitle: "La page que vous cherchez n'existe pas ou a été déplacée.",
-    backHome: "Retour à l'accueil",
+    subtitle: 'La page que tu cherches n’existe plus ou a changé d’adresse.',
+    backHome: 'Retour à l’accueil',
   },
   // Dashboard
   dashboard: {
@@ -210,6 +220,6 @@ export const fr = {
     subtitle: 'Voici ton tableau de bord personnel.',
   },
   // Common
-  loading: 'Chargement...',
+  loading: 'Chargement…',
   error: 'Une erreur est survenue',
 };
