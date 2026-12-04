@@ -13,7 +13,7 @@ export default function Document() {
         <link rel="manifest" href="/manifest.json" />
 
         {/* Theme Color */}
-        <meta name="theme-color" content="#38BDF8" />
+        <meta name="theme-color" content="#173d70" />
       </Head>
       <body className="antialiased">
         {/* Prevent FOUC: apply dark class before React hydrates */}
@@ -23,7 +23,7 @@ export default function Document() {
                     (function() {
                         try {
                             var t = localStorage.getItem('theme');
-                            if (t === 'dark' || !t) {
+                            if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
                                 document.documentElement.classList.add('dark');
                             } else {
                                 document.documentElement.classList.remove('dark');

@@ -15,6 +15,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+
   const t = locale === 'en' ? en : fr;
 
   const toggleLanguage = () => {

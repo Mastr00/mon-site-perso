@@ -1,50 +1,27 @@
 import { useEffect, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState('dark');
-  const [mounted, setMounted] = useState(false);
-
+  const [dark, setDark] = useState(false);
+  const { t } = useLanguage();
   useEffect(() => {
-    setMounted(true);
-    const stored = localStorage.getItem('theme');
-    if (stored) {
-      setTheme(stored);
-      if (stored === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-    } else {
-      setTheme('dark');
-      document.documentElement.classList.add('dark');
-    }
+    setDark(document.documentElement.classList.contains('dark'));
   }, []);
-
-  const toggleTheme = () => {
-    const newTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(newTheme);
-    if (newTheme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-    localStorage.setItem('theme', newTheme);
+  const toggle = () => {
+    const nextDark = !dark;
+    document.documentElement.classList.toggle('dark', nextDark);
+    localStorage.setItem('theme', nextDark ? 'dark' : 'light');
+    setDark(nextDark);
   };
-
-  if (!mounted) return <div className="w-8 h-8" />;
-
   return (
     <button
-      onClick={toggleTheme}
-      className="p-2 rounded-lg text-cyber-400 hover:text-cyber-accent hover:bg-cyber-200 dark:hover:bg-cyber-800 transition-colors duration-300"
-      aria-label="Toggle theme"
+      type="button"
+      className="theme-toggle"
+      onClick={toggle}
+      aria-label={dark ? t.nav.lightTheme : t.nav.darkTheme}
     >
-      <div
-        className={`transition-transform duration-500 ${theme === 'dark' ? 'rotate-180' : 'rotate-0'}`}
-      >
-        {theme === 'dark' ? <Moon size={20} /> : <Sun size={20} />}
-      </div>
+      {dark ? <Sun size={18} /> : <Moon size={18} />}
     </button>
   );
 }

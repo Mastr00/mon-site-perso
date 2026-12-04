@@ -1,4 +1,3 @@
-import { Github, Linkedin, Mail } from 'lucide-react';
 import Link from 'next/link';
 import { useLanguage } from '../context/LanguageContext';
 import { useState, useRef } from 'react';
@@ -41,68 +40,25 @@ export default function Footer() {
         </div>
       )}
 
-      <footer className="w-full bg-cyber-50 dark:bg-cyber-950 border-t border-cyber-200 dark:border-cyber-900 mt-auto">
-        <div className="max-w-7xl mx-auto px-6 py-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-            {/* Brand / Copyright */}
-            <div className="text-center md:text-left">
-              <Link href="/" className="text-xl font-extrabold font-mono text-cyber-accent">
-                MMSA<span className="text-cyber-500">.app</span>
-              </Link>
-              <p className="text-sm text-cyber-500 mt-2">
-                © {new Date().getFullYear()} {t.footer.rights}
-              </p>
-            </div>
-
-            {/* Social Links */}
-            <div className="flex gap-6">
-              <a
-                href="https://github.com/Mastr00"
-                target="_blank"
-                rel="noreferrer"
-                className="text-cyber-500 hover:text-cyber-accent transition-colors duration-200"
-                aria-label="GitHub"
-              >
-                <Github size={24} />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/mehdi-mamdouh-8493162b3/"
-                target="_blank"
-                rel="noreferrer"
-                className="text-cyber-500 hover:text-cyber-accent transition-colors duration-200"
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={24} />
-              </a>
-              <a
-                href="mailto:mehdimamdouh20@gmail.com"
-                className="text-cyber-500 hover:text-cyber-accent transition-colors duration-200"
-                aria-label="Email"
-              >
-                <Mail size={24} />
-              </a>
-            </div>
-
-            {/* Made by + Easter Egg Trigger */}
-            <div
-              className="text-sm text-cyber-500 cursor-default select-none"
-              onClick={handleEasterEgg}
+      <footer className="site-footer">
+        <div className="page-width footer-inner">
+          <p onClick={handleEasterEgg}>© {new Date().getFullYear()} Mehdi Mamdouh</p>
+          <div className="footer-social">
+            <a href="https://github.com/Mastr00" target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+            <a
+              href="https://www.linkedin.com/in/mehdi-mamdouh-8493162b3/"
+              target="_blank"
+              rel="noreferrer"
             >
-              {t.footer.by} <span className="font-mono font-medium text-cyber-accent">Mehdi</span>
-            </div>
+              LinkedIn
+            </a>
+            <a href="mailto:mehdimamdouh20@gmail.com">Email</a>
           </div>
-
-          {/* Liens légaux */}
-          <div className="mt-6 pt-6 border-t border-cyber-200 dark:border-cyber-900 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-cyber-500">
-            <Link href="/mentions-legales" className="hover:text-cyber-accent transition-colors">
-              Mentions légales
-            </Link>
-            <Link
-              href="/politique-confidentialite"
-              className="hover:text-cyber-accent transition-colors"
-            >
-              Politique de confidentialité
-            </Link>
+          <div>
+            <Link href="/mentions-legales">{t.footer.legal}</Link>
+            <Link href="/politique-confidentialite">{t.footer.privacy}</Link>
           </div>
         </div>
       </footer>
