@@ -8,7 +8,7 @@ export const fr = {
     cv: {
       title: 'CV de Mehdi Mamdouh – Élève ingénieur à Polytech Nice Sophia',
       description:
-        'Élève ingénieur en électronique et systèmes embarqués à la recherche d’un emploi étudiant. Expérience en hôtellerie, en vente et au FabLab UniCA.',
+        'Élève ingénieur à Polytech Nice Sophia, je recherche un stage ou une alternance en électronique et systèmes embarqués, en industrie ou en R&D.',
     },
     portfolio: {
       title: 'Projets de Mehdi Mamdouh – Électronique et systèmes embarqués',
@@ -18,7 +18,7 @@ export const fr = {
     contact: {
       title: 'Contacter Mehdi Mamdouh',
       description:
-        'Tu peux me contacter pour une offre d’emploi étudiant, une question sur un montage ou une idée de projet.',
+        'Tu peux me contacter pour un stage ou une alternance, une question sur un montage ou une idée de projet.',
     },
   },
   // Navigation
@@ -79,7 +79,7 @@ export const fr = {
   contact: {
     title: 'Écris-moi',
     subtitle:
-      'Tu peux m’écrire pour une offre d’emploi étudiant, une question sur un montage ou une idée de projet.',
+      'Tu peux m’écrire pour un stage ou une alternance, une question sur un montage ou une idée de projet.',
     nameLabel: 'Ton nom',
     namePlaceholder: 'Ton nom',
     nameRequired: 'Indique ton nom.',
@@ -102,30 +102,24 @@ export const fr = {
   cv: {
     download: 'Télécharger le CV (PDF)',
     print: 'Imprimer',
-    subtitle: 'Élève ingénieur à Polytech Nice Sophia',
-    bio: 'Je suis en première année du cycle ingénieur en électronique et systèmes embarqués. Je cherche un emploi étudiant compatible avec mes cours. J’ai travaillé dans l’accueil et la vente, et j’assure le service en chambre de nuit à Cannes. À Nice, je suis aussi responsable du FabLab UniCA.',
+    role: 'Élève ingénieur',
+    objective: 'Recherche de stage ou d’alternance',
+    bio: 'En première année du cycle ingénieur à Polytech Nice Sophia, je recherche un stage ou une alternance en industrie ou en R&D. Mes projets associent conception électronique, programmation embarquée et prototypage rapide. Je m’intéresse aussi aux objets connectés et au développement web full stack.',
     skills: 'Compétences',
     languages: 'Langues',
     interests: 'Centres d’intérêt',
-    interestsList: 'Photographie, cyclisme, peinture et conception d’objets connectés.',
+    interestsList: 'Photographie, cyclisme et peinture.',
     licenseType: 'Permis B',
     experience: 'Expérience professionnelle',
     education: 'Formation',
     skillCategories: [
-      {
-        category: 'Relation client',
-        items:
-          'Accueil, service en chambre, conseil, vente et traitement des demandes particulières.',
-      },
+      { category: 'Programmation', items: 'C/C++, Python, VHDL et assembleur.' },
+      { category: 'Développement web', items: 'HTML, CSS, JavaScript, Next.js et React.' },
+      { category: 'Embarqué et IoT', items: 'ESP32, Arduino, MQTT et PlatformIO.' },
+      { category: 'Outils', items: 'Git, Linux, Fusion 360 et G-code.' },
       {
         category: 'Fabrication numérique',
-        items: 'Fusion 360, impression 3D, usinage CNC et découpe laser.',
-      },
-      { category: 'Programmation', items: 'C/C++, Python, HTML, CSS et JavaScript.' },
-      { category: 'Bureautique', items: 'Word, Excel et PowerPoint.' },
-      {
-        category: 'Savoir-être',
-        items: 'Autonomie, organisation, communication, ponctualité et capacité d’adaptation.',
+        items: 'Usinage CNC, impression 3D (FDM et SLA), découpe et gravure laser.',
       },
     ],
     languagesList: [
@@ -135,45 +129,50 @@ export const fr = {
     ],
     experiences: [
       {
-        role: 'Service en chambre de nuit',
-        company: 'Hôtel Martinez',
-        location: 'Cannes',
-        period: 'Depuis 2024',
-        tasks: [
-          'Préparation et livraison des commandes en chambre dans le respect des règles d’hygiène et de sécurité.',
-          'Prise en compte des allergies alimentaires et des demandes particulières des clients.',
-        ],
-      },
-      {
         role: 'Responsable du FabLab',
         company: 'FabLab UniCA · Université Côte d’Azur',
         location: 'Nice',
         period: 'Depuis 2023',
         tasks: [
-          'Accueil du public, organisation des créneaux et supervision de l’atelier.',
-          'Formation à l’usinage CNC, à l’impression 3D (FDM et SLA) et à la découpe laser.',
-          'Entretien et réparation des machines, vérification de la sécurité de l’atelier et accompagnement des projets étudiants.',
+          'Accueil des utilisateurs, planification des créneaux et supervision de l’atelier.',
+          'Formation à l’usinage CNC, à l’impression 3D et à la découpe laser.',
+          'Conception de pièces avec Fusion 360 et programmation en G-code.',
+          'Maintenance préventive, réparation des machines et accompagnement des projets étudiants.',
+          'Formation suivie auprès de STMicroelectronics sur la carte NUCLEO-N657X0-Q.',
         ],
       },
+    ],
+    projectsHeading: 'Projets techniques',
+    projects: [
       {
-        role: 'Accueil des voyageurs',
-        company: 'K.T.I. Voyages',
-        location: 'Casablanca et Marrakech',
-        period: '2022',
-        tasks: [
-          'Accueil aux aéroports de Casablanca et de Marrakech et aide aux voyageurs pour les transports et l’hébergement.',
-          'Coordination des guides et organisation des transports.',
-        ],
+        title: 'Station météo connectée',
+        description:
+          'L’ESP32-S3 affiche les mesures météo en temps réel sur un écran OLED. Le GPS fournit la position et synchronise l’horloge.',
       },
       {
-        role: 'Commercial et vendeur',
-        company: 'Grand Comptoir',
-        location: 'Tanger',
-        period: '2022',
-        tasks: [
-          'Réception des marchandises, suivi des stocks et échanges avec les fournisseurs.',
-          'Conseil aux clients et vente.',
-        ],
+        title: 'TrailNav GPS Companion',
+        description:
+          'GPS open source pour le trail et le vélo (ESP32-S3, IMU, carte SD). Un double tampon TFT_eSprite rafraîchit la boussole et les jauges sur l’écran TFT SPI.',
+      },
+      {
+        title: 'Fall Guard',
+        description:
+          'Un accéléromètre détecte les mouvements associés à une chute. Le prototype peut alors envoyer une alerte SOS avec la position GPS.',
+      },
+      {
+        title: 'IA-Cam',
+        description:
+          'OpenCV détecte un visage dans le flux de l’ESP32-CAM. Un script Python pilote les servomoteurs pour le garder dans le cadre.',
+      },
+      {
+        title: 'Stéganographie dans des fichiers WAV',
+        description:
+          'Un programme en C dissimule des données dans les bits de poids faible (LSB) des échantillons audio.',
+      },
+      {
+        title: 'Robot à quatre roues motrices',
+        description:
+          'Une application mobile pilote le robot par Bluetooth. L’Arduino commande les moteurs à courant continu via un pont en H.',
       },
     ],
     educationList: [

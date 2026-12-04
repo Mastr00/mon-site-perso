@@ -73,7 +73,7 @@ export default function SEO({
         familyName: 'Mamdouh',
         url: SITE_URL,
         image: `${SITE_URL}/images/profile.jpeg`,
-        jobTitle: copy.cv.subtitle,
+        jobTitle: copy.cv.role,
         description: copy.seo.home.description,
         email: 'mailto:mehdimamdouh20@gmail.com',
         homeLocation: {

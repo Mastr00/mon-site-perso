@@ -732,6 +732,27 @@ address > span {
 .resume-columns dt {
   font-weight: 600;
 }
+.resume-projects {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
+}
+.resume-projects dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 32px;
+}
+.resume-columns .resume-projects dl > div {
+  margin: 0;
+}
+.resume-languages > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+}
+.resume-columns .resume-languages > div + div {
+  margin-top: 4px;
+}
 .footer-inner {
   justify-content: space-between;
   flex-wrap: wrap;
@@ -830,6 +851,9 @@ address > span {
   .contact-layout {
     gap: 28px;
   }
+  .resume-projects dl {
+    grid-template-columns: 1fr;
+  }
   .resume-intro {
     flex-direction: column;
     align-items: flex-start;
@@ -888,6 +912,7 @@ address > span {
     font-size: 27pt;
   }
   .resume-header .page-heading > p {
+    max-width: none;
     margin-top: 1.5mm;
     font-size: 12pt;
   }
@@ -901,17 +926,17 @@ address > span {
   }
   .resume-columns {
     display: grid;
-    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
-    gap: 8mm;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 3mm 6mm;
     padding-top: 4mm;
   }
   .resume-columns section + section {
-    padding-top: 2.5mm;
-    margin-top: 3mm;
+    padding-top: 2mm;
+    margin-top: 2.5mm;
   }
   .resume-columns section > div + div,
   .resume-columns dl > div + div {
-    margin-top: 2.5mm;
+    margin-top: 2mm;
   }
   .resume-columns h2,
   .resume-columns aside h2 {
@@ -935,6 +960,13 @@ address > span {
   }
   .resume-columns li + li {
     margin-top: 0.5mm;
+  }
+  .resume-projects {
+    padding-top: 3mm;
+  }
+  .resume-projects dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2mm 7mm;
   }
   .resume-columns address .text-link {
     display: inline;

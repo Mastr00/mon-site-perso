@@ -16,7 +16,9 @@ export default function CV() {
           <div className="page-heading">
             <p className="discipline">{t.nav.cv}</p>
             <h1>Mehdi Mamdouh</h1>
-            <p>{t.cv.subtitle}</p>
+            <p>
+              {t.cv.role} · {t.cv.objective}
+            </p>
           </div>
           <Image src="/images/profile.jpeg" alt="Mehdi Mamdouh" width={114} height={138} priority />
         </header>
@@ -36,6 +38,18 @@ export default function CV() {
         <div className="resume-columns">
           <div>
             <section>
+              <h2>{t.cv.education}</h2>
+              {t.cv.educationList.map((edu) => (
+                <div key={edu.degree}>
+                  <p className="date-line">
+                    {edu.year} · {edu.location}
+                  </p>
+                  <h3>{edu.degree}</h3>
+                  <p>{edu.school}</p>
+                </div>
+              ))}
+            </section>
+            <section>
               <h2>{t.cv.experience}</h2>
               {t.cv.experiences.map((exp) => (
                 <div key={exp.company}>
@@ -49,18 +63,6 @@ export default function CV() {
                       <li key={task}>{task}</li>
                     ))}
                   </ul>
-                </div>
-              ))}
-            </section>
-            <section>
-              <h2>{t.cv.education}</h2>
-              {t.cv.educationList.map((edu) => (
-                <div key={edu.degree}>
-                  <p className="date-line">
-                    {edu.year} · {edu.location}
-                  </p>
-                  <h3>{edu.degree}</h3>
-                  <p>{edu.school}</p>
                 </div>
               ))}
             </section>
@@ -111,7 +113,7 @@ export default function CV() {
             </section>
             <section>
               <h2>{t.cv.languages}</h2>
-              <dl>
+              <dl className="resume-languages">
                 {t.cv.languagesList.map((l) => (
                   <div key={l.name}>
                     <dt>{l.name}</dt>
@@ -123,11 +125,22 @@ export default function CV() {
             <section>
               <h2>{t.cv.interests}</h2>
               <p>{t.cv.interestsList}</p>
-              <Link className="text-link resume-project-link" href="/portfolio">
-                {t.home.heroBtn}
-              </Link>
             </section>
           </aside>
+          <section className="resume-projects" aria-labelledby="cv-projects">
+            <h2 id="cv-projects">{t.cv.projectsHeading}</h2>
+            <dl>
+              {t.cv.projects.map((project) => (
+                <div key={project.title}>
+                  <dt>{project.title}</dt>
+                  <dd>{project.description}</dd>
+                </div>
+              ))}
+            </dl>
+            <Link className="text-link resume-project-link" href="/portfolio">
+              {t.home.heroBtn}
+            </Link>
+          </section>
         </div>
       </article>
     </>

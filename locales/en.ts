@@ -10,7 +10,7 @@ export const en: Translations = {
     cv: {
       title: 'Mehdi Mamdouh – Engineering student CV',
       description:
-        'Electronics and embedded systems student seeking a job alongside my studies. Experience in hospitality, retail and managing the UniCA FabLab.',
+        'Engineering student at Polytech Nice Sophia seeking an internship or apprenticeship in electronics and embedded systems, in industry or R&D.',
     },
     portfolio: {
       title: 'Mehdi Mamdouh – Electronics and embedded systems projects',
@@ -19,7 +19,8 @@ export const en: Translations = {
     },
     contact: {
       title: 'Contact Mehdi Mamdouh',
-      description: 'Get in touch about a student job, one of my builds or an idea for a project.',
+      description:
+        'Get in touch about an internship or apprenticeship, one of my builds or an idea for a project.',
     },
   },
   // Navigation
@@ -80,7 +81,7 @@ export const en: Translations = {
   contact: {
     title: 'Get in touch',
     subtitle:
-      'Get in touch about a student job, a question about one of my builds or an idea for a project.',
+      'Get in touch about an internship or apprenticeship, a question about one of my builds or an idea for a project.',
     nameLabel: 'Your name',
     namePlaceholder: 'Your name',
     nameRequired: 'Name is required.',
@@ -103,29 +104,24 @@ export const en: Translations = {
   cv: {
     download: 'Download CV (PDF)',
     print: 'Print',
-    subtitle: 'Engineering student at Polytech Nice Sophia',
-    bio: 'I’m in the first year of the engineering programme in electronics and embedded systems. I’m looking for a student job that fits around my classes. I have experience in customer service and sales, work night shifts in room service in Cannes and manage the UniCA FabLab in Nice.',
+    role: 'Engineering student',
+    objective: 'Seeking an internship or apprenticeship',
+    bio: 'I’m a first-year engineering student at Polytech Nice Sophia, looking for an internship or apprenticeship in industry or R&D. My projects combine electronic design, embedded programming and rapid prototyping. I’m also interested in connected devices and full-stack web development.',
     skills: 'Skills',
     languages: 'Languages',
     interests: 'Interests',
-    interestsList: 'Photography, cycling, painting and building connected devices.',
-    licenseType: 'Category B driving licence',
+    interestsList: 'Photography, cycling and painting.',
+    licenseType: 'Driving licence (category B)',
     experience: 'Work experience',
     education: 'Education',
     skillCategories: [
-      {
-        category: 'Customer service',
-        items: 'Welcoming guests, room service, sales advice and handling special requests.',
-      },
+      { category: 'Programming', items: 'C/C++, Python, VHDL and assembly language.' },
+      { category: 'Web development', items: 'HTML, CSS, JavaScript, Next.js and React.' },
+      { category: 'Embedded systems and IoT', items: 'ESP32, Arduino, MQTT and PlatformIO.' },
+      { category: 'Tools', items: 'Git, Linux, Fusion 360 and G-code.' },
       {
         category: 'Digital fabrication',
-        items: 'Fusion 360, 3D printing, CNC machining and laser cutting.',
-      },
-      { category: 'Programming', items: 'C/C++, Python, HTML, CSS and JavaScript.' },
-      { category: 'Office software', items: 'Word, Excel and PowerPoint.' },
-      {
-        category: 'Personal skills',
-        items: 'Adaptability, organisation, communication, independence and punctuality.',
+        items: 'CNC machining, 3D printing (FDM and SLA), laser cutting and engraving.',
       },
     ],
     languagesList: [
@@ -135,45 +131,50 @@ export const en: Translations = {
     ],
     experiences: [
       {
-        role: 'Night room service',
-        company: 'Hôtel Martinez',
-        location: 'Cannes',
-        period: 'Since 2024',
-        tasks: [
-          'Prepare orders and deliver them to guest rooms, following hygiene and safety procedures.',
-          'Handle special requests and take guests’ food allergies into account.',
-        ],
-      },
-      {
         role: 'FabLab manager',
         company: 'FabLab UniCA · Université Côte d’Azur',
         location: 'Nice',
         period: 'Since 2023',
         tasks: [
-          'Welcome visitors, schedule workshop sessions and supervise the space.',
-          'Train users in CNC machining, 3D printing (FDM and SLA) and laser cutting.',
-          'Maintain and repair equipment, check workshop safety and help students with their projects.',
+          'Welcome visitors, schedule sessions and supervise the workshop.',
+          'Train users in CNC machining, 3D printing and laser cutting.',
+          'Design parts in Fusion 360 and program CNC machines in G-code.',
+          'Maintain and repair equipment and help students build their projects.',
+          'Completed STMicroelectronics training on the NUCLEO-N657X0-Q board.',
         ],
       },
+    ],
+    projectsHeading: 'Engineering projects',
+    projects: [
       {
-        role: 'Guest services',
-        company: 'K.T.I. Voyages',
-        location: 'Casablanca and Marrakech',
-        period: '2022',
-        tasks: [
-          'Welcomed travellers at Casablanca and Marrakech airports and helped with transport and accommodation.',
-          'Coordinated guides and arranged transport.',
-        ],
+        title: 'Connected weather station',
+        description:
+          'An ESP32-S3 displays live weather readings on an OLED screen. GPS provides the location and synchronises the clock.',
       },
       {
-        role: 'Sales assistant',
-        company: 'Grand Comptoir',
-        location: 'Tangier',
-        period: '2022',
-        tasks: [
-          'Received deliveries, tracked stock and liaised with suppliers.',
-          'Advised customers and handled sales.',
-        ],
+        title: 'TrailNav GPS Companion',
+        description:
+          'Open-source GPS for cycling and trail running (ESP32-S3, IMU, SD card). TFT_eSprite double buffering refreshes the compass and gauges on the SPI TFT screen.',
+      },
+      {
+        title: 'Fall Guard',
+        description:
+          'An accelerometer detects movements associated with a fall. The prototype can then send an SOS alert with the GPS location.',
+      },
+      {
+        title: 'IA-Cam',
+        description:
+          'OpenCV detects a face in the ESP32-CAM video stream. A Python script controls the servos to keep the face in the frame.',
+      },
+      {
+        title: 'Steganography in WAV files',
+        description:
+          'A C program hides data in the least significant bits (LSBs) of audio samples.',
+      },
+      {
+        title: 'Four-wheel-drive robot',
+        description:
+          'A mobile app controls the robot over Bluetooth. An Arduino drives the DC motors through an H-bridge.',
       },
     ],
     educationList: [
