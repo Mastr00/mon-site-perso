@@ -33,7 +33,8 @@ export default function Contact() {
             <p>{t.contact.subtitle}</p>
             <address>
               <a className="text-link" href="mailto:mehdimamdouh20@gmail.com">
-                mehdimamdouh20@gmail.com <ArrowUpRight size={16} />
+                <span>mehdimamdouh20@gmail.com</span>
+                <ArrowUpRight size={16} />
               </a>
               <span>Nice, France</span>
             </address>
