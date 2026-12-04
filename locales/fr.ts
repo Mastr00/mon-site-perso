@@ -18,7 +18,7 @@ export const fr = {
     contact: {
       title: 'Contacter Mehdi Mamdouh',
       description:
-        'Tu peux me contacter pour un stage ou une alternance, une question sur un montage ou une idée de projet.',
+        'Vous pouvez me contacter pour un stage ou une alternance, une question sur un montage ou une idée de projet.',
     },
   },
   // Navigation
@@ -77,26 +77,26 @@ export const fr = {
   },
   // Contact
   contact: {
-    title: 'Écris-moi',
+    title: 'Écrivez-moi',
     subtitle:
-      'Tu peux m’écrire pour un stage ou une alternance, une question sur un montage ou une idée de projet.',
-    nameLabel: 'Ton nom',
-    namePlaceholder: 'Ton nom',
-    nameRequired: 'Indique ton nom.',
-    emailLabel: 'Ton adresse e-mail',
-    emailInvalid: 'Vérifie ton adresse e-mail.',
+      'Vous pouvez m’écrire pour un stage ou une alternance, une question sur un montage ou une idée de projet.',
+    nameLabel: 'Votre nom',
+    namePlaceholder: 'Votre nom',
+    nameRequired: 'Indiquez votre nom.',
+    emailLabel: 'Votre adresse e-mail',
+    emailInvalid: 'Vérifiez votre adresse e-mail.',
     subjectLabel: 'Objet',
-    subjectPlaceholder: 'Objet de ton message',
-    subjectRequired: 'Précise l’objet de ton message.',
-    messageLabel: 'Ton message',
-    messagePlaceholder: 'Décris ton projet ou pose ta question…',
-    messageRequired: 'Écris ton message avant de l’envoyer.',
+    subjectPlaceholder: 'Objet de votre message',
+    subjectRequired: 'Précisez l’objet de votre message.',
+    messageLabel: 'Votre message',
+    messagePlaceholder: 'Décrivez votre projet ou posez votre question…',
+    messageRequired: 'Écrivez votre message avant de l’envoyer.',
     sendBtn: 'Envoyer le message',
     sending: 'Envoi en cours…',
     successTitle: 'Message envoyé !',
-    successText: 'Merci pour ton message. Je te répondrai par e-mail.',
+    successText: 'Merci pour votre message. Je vous répondrai par e-mail.',
     backHome: 'Retour à l’accueil',
-    error: 'L’envoi a échoué. Réessaie dans un instant.',
+    error: 'L’envoi a échoué. Réessayez dans un instant.',
   },
   // CV
   cv: {
@@ -202,15 +202,15 @@ export const fr = {
     rights: 'Tous droits réservés.',
     by: 'par',
     easterEggTitle: 'Bien joué !',
-    easterEggText: "Tu as trouvé l'easter egg secret ! Tu es curieux, j'aime ça. 😎",
-    easterEggClose: "Clique n'importe où pour fermer",
+    easterEggText: 'Vous avez trouvé l’easter egg. La curiosité, ça me plaît.',
+    easterEggClose: 'Cliquez n’importe où pour fermer',
     legal: 'Mentions légales',
     privacy: 'Confidentialité',
   },
   // 404
   notFound: {
     title: 'Page introuvable',
-    subtitle: 'La page que tu cherches n’existe plus ou a changé d’adresse.',
+    subtitle: 'La page que vous cherchez n’existe plus ou a changé d’adresse.',
     backHome: 'Retour à l’accueil',
   },
   // Dashboard

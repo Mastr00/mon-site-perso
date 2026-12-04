@@ -1,57 +1,24 @@
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { Home, ServerCrash, RotateCcw } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 
 // Static 500 page — Next renders this for unhandled server errors. We can't
 // rely on LanguageContext here because the global error path may bypass _app
-// in some scenarios, so the copy is hardcoded bilingual-friendly.
+// in some scenarios, so the copy is hardcoded.
 export default function Custom500() {
   return (
-    <div className="min-h-screen bg-cyber-50 dark:bg-cyber-950 flex flex-col items-center justify-center px-4 text-center bg-grid">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-red-500/5 rounded-full blur-3xl pointer-events-none" />
-
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
-        className="relative z-10"
-      >
-        <h1 className="text-[120px] md:text-[180px] font-mono font-extrabold text-cyber-200 dark:text-cyber-800 leading-none select-none">
-          500
-        </h1>
-
-        <div className="flex justify-center -mt-6 mb-6">
-          <div className="p-4 bg-red-500/10 border border-red-500/30 rounded-full">
-            <ServerCrash size={32} className="text-red-500" />
-          </div>
-        </div>
-
-        <h2 className="text-2xl md:text-3xl font-bold font-mono text-cyber-950 dark:text-cyber-100 mb-4">
-          Le serveur a rencontré un problème
-        </h2>
-
-        <p className="text-cyber-500 dark:text-cyber-400 max-w-md mx-auto mb-10 leading-relaxed">
-          La page n’a pas pu se charger. Réessaie dans un instant.
-        </p>
-
-        <div className="flex flex-wrap justify-center gap-3">
-          <button
-            onClick={() => window.location.reload()}
-            className="inline-flex items-center gap-2 px-6 py-3 bg-cyber-cta text-white font-bold rounded-sm hover:bg-cyber-accent transition-colors duration-200"
-          >
-            <RotateCcw size={20} />
-            Réessayer
-          </button>
-
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-cyber-50 dark:bg-cyber-900 border border-cyber-200 dark:border-cyber-800 text-cyber-950 dark:text-cyber-100 font-bold rounded-sm hover:border-cyber-accent/50 transition-colors duration-200"
-          >
-            <Home size={20} />
-            Accueil
-          </Link>
-        </div>
-      </motion.div>
-    </div>
+    <section className="page-width error-page page-heading">
+      <p className="discipline">Erreur 500</p>
+      <h1>Le serveur a rencontré un problème</h1>
+      <p>La page n’a pas pu se charger. Réessayez dans un instant.</p>
+      <div className="intro-actions">
+        <button className="ink-button" type="button" onClick={() => window.location.reload()}>
+          <RotateCcw size={18} aria-hidden="true" />
+          Réessayer
+        </button>
+        <Link className="text-link" href="/">
+          Retour à l’accueil
+        </Link>
+      </div>
+    </section>
   );
 }

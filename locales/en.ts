@@ -204,7 +204,7 @@ export const en: Translations = {
     rights: 'All rights reserved.',
     by: 'by',
     easterEggTitle: 'Well done!',
-    easterEggText: 'You found the secret easter egg! Curious mind, I like that. 😎',
+    easterEggText: 'You found the easter egg. I like curious people.',
     easterEggClose: 'Click anywhere to close',
     legal: 'Legal notice',
     privacy: 'Privacy',
