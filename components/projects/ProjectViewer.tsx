@@ -1,7 +1,7 @@
 import { Expand, X } from 'lucide-react';
 import { useId, useRef, useState } from 'react';
-import { useLanguage } from '../context/LanguageContext';
-import { ProjectPhoto } from './ProjectCard';
+import { useLanguage } from '@/context/LanguageContext';
+import ProjectPhoto from './ProjectPhoto';
 
 type ViewerProps = {
   src: string;

@@ -1,3 +1,5 @@
+const optimizedImageHosts = require('./lib/projects/optimizedImageHosts.json');
+
 // Content Security Policy. 'unsafe-inline' is required for Next.js hydration and
 // styled-jsx; scripts/connections are otherwise limited to first-party + the
 // third parties the app actually talks to (Vercel analytics, Supabase, Formspree).
@@ -54,12 +56,7 @@ const nextConfig = {
     ];
   },
   images: {
-    remotePatterns: [
-      { protocol: 'https', hostname: 'lh3.googleusercontent.com' },
-      { protocol: 'https', hostname: 'avatars.githubusercontent.com' },
-      { protocol: 'https', hostname: 's.gravatar.com' },
-      { protocol: 'https', hostname: 'jkascxrnpgaqsxcskzzi.supabase.co' },
-    ],
+    remotePatterns: optimizedImageHosts.map((hostname) => ({ protocol: 'https', hostname })),
   },
 };
 

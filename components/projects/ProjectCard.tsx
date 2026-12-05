@@ -1,52 +1,9 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Github } from 'lucide-react';
-import { useState } from 'react';
-import { useLanguage } from '../context/LanguageContext';
-import type { BilingualText, Locale, Project } from '../types';
-import type { ProjectCategory } from '../lib/projectCategories';
-
-export type ProjectSummary = Pick<
-  Project,
-  'id' | 'title' | 'desc' | 'descShort' | 'image' | 'tags' | 'repo'
->;
-
-export function projectText(text: BilingualText | string, locale: Locale) {
-  return typeof text === 'string' ? text : text[locale] || text.fr || text.en;
-}
-
-export function projectTitle(project: Pick<Project, 'title'>, locale: Locale) {
-  return projectText(project.title, locale)
-    .replace(/^[^\p{L}\p{N}]+/u, '')
-    .trim();
-}
-
-export function ProjectPhoto({
-  src,
-  alt,
-  sizes,
-  priority = false,
-}: {
-  src: string;
-  alt: string;
-  sizes: string;
-  priority?: boolean;
-}) {
-  const { t } = useLanguage();
-  const [failedSrc, setFailedSrc] = useState('');
-  if (!src || failedSrc === src)
-    return <span className="photo-unavailable">{t.portfolio.photoUnavailable}</span>;
-  return (
-    <Image
-      src={src}
-      alt={alt}
-      fill
-      sizes={sizes}
-      priority={priority}
-      onError={() => setFailedSrc(src)}
-    />
-  );
-}
+import { useLanguage } from '@/context/LanguageContext';
+import { projectText, projectTitle, type ProjectSummary } from '@/lib/projects/presentation';
+import ProjectPhoto from './ProjectPhoto';
+import type { ProjectCategory } from '@/lib/projects/categories';
 
 export default function ProjectCard({
   project,

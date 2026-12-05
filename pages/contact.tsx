@@ -1,5 +1,6 @@
+import { SITE_EMAIL, MAIL_LINK, LINKEDIN_URL } from '@/lib/site';
 import Link from 'next/link';
-import SEO from '../components/SEO';
+import SEO from '@/components/layout/SEO';
 import { useForm, ValidationError } from '@formspree/react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
@@ -32,16 +33,11 @@ export default function Contact() {
             <h1>{t.contact.title}</h1>
             <p>{t.contact.subtitle}</p>
             <address>
-              <a className="text-link" href="mailto:mehdimamdouh20@gmail.com">
-                <span>mehdimamdouh20@gmail.com</span>
+              <a className="text-link" href={MAIL_LINK}>
+                <span>{SITE_EMAIL}</span>
                 <ArrowUpRight size={16} />
               </a>
-              <a
-                className="text-link"
-                href="https://www.linkedin.com/in/mehdi-mamdouh/"
-                target="_blank"
-                rel="noreferrer"
-              >
+              <a className="text-link" href={LINKEDIN_URL} target="_blank" rel="noreferrer">
                 <span>LinkedIn</span>
                 <ArrowUpRight size={16} />
               </a>

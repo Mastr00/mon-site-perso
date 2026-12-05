@@ -1,7 +1,8 @@
+import { MAIL_LINK, GITHUB_URL, LINKEDIN_URL } from '@/lib/site';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useUser } from '@auth0/nextjs-auth0/client';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '@/context/LanguageContext';
 import { useState, useRef } from 'react';
 
 export default function Footer() {
@@ -53,13 +54,13 @@ export default function Footer() {
             <p onClick={handleEasterEgg}>© {new Date().getFullYear()} Mehdi Mamdouh</p>
           </div>
           <div className="footer-social">
-            <a href="https://github.com/Mastr00" target="_blank" rel="noreferrer">
+            <a href={GITHUB_URL} target="_blank" rel="noreferrer">
               GitHub
             </a>
-            <a href="https://www.linkedin.com/in/mehdi-mamdouh/" target="_blank" rel="noreferrer">
+            <a href={LINKEDIN_URL} target="_blank" rel="noreferrer">
               LinkedIn
             </a>
-            <a href="mailto:mehdimamdouh20@gmail.com">{t.footer.email}</a>
+            <a href={MAIL_LINK}>{t.footer.email}</a>
           </div>
           <div>
             <Link href="/mentions-legales">{t.footer.legal}</Link>

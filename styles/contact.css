@@ -1,0 +1,64 @@
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(28px, 8vw, 128px);
+}
+address {
+  font-style: normal;
+}
+address > span {
+  display: block;
+}
+.contact-layout address {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  color: var(--quiet);
+  font-size: 14px;
+  font-style: normal;
+}
+.response-time {
+  margin-top: 14px;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 12px;
+}
+.contact-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 18px;
+  align-content: start;
+  padding-top: 8px;
+}
+.form-wide {
+  grid-column: 1/-1;
+}
+.contact-form label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 14px;
+}
+.contact-form input:not(.sr-only),
+.contact-form textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--quiet);
+  border-radius: 2px;
+  background: var(--sheet);
+  font-size: 16px;
+}
+.contact-form textarea {
+  resize: vertical;
+}
+.contact-form [aria-invalid='true'] {
+  border-color: var(--accent);
+}
+.field-error {
+  color: var(--accent);
+  font-size: 14px;
+  margin-top: 4px;
+}
+.contact-success .text-link {
+  margin-top: 24px;
+}

@@ -1,0 +1,135 @@
+.footer-inner {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding-block: 24px;
+  color: var(--quiet);
+  font-size: 12px;
+}
+.footer-inner > div {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-inner a {
+  padding-block: 6px;
+}
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.footer-inner .footer-login {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 3px;
+  opacity: 0.75;
+  transition: opacity 0.15s;
+}
+.footer-inner .footer-login:hover,
+.footer-inner .footer-login:focus-visible {
+  opacity: 1;
+}
+.site-footer {
+  background: var(--paper);
+}
+.error-page {
+  padding-block: clamp(64px, 10vw, 140px);
+}
+.error-page .discipline {
+  margin-bottom: 16px;
+}
+.error-page > p:not(.discipline) {
+  margin-bottom: 28px;
+}
+.legal-page {
+  max-width: 760px;
+  padding-block: clamp(40px, 5vw, 74px) clamp(56px, 7vw, 100px);
+}
+.legal-page > .page-heading {
+  padding-bottom: 28px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+.legal-page > .page-heading > p {
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 13px;
+}
+.legal-page section {
+  padding-top: 28px;
+}
+.legal-page h2 {
+  font-size: clamp(20px, 2vw, 25px);
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+.legal-page section :is(p, ul) + :is(p, ul) {
+  margin-top: 10px;
+}
+.legal-page section :is(p, li) {
+  color: var(--quiet);
+  line-height: 1.65;
+}
+.legal-page section ul:not(.legal-plain) {
+  list-style: disc;
+  padding-left: 20px;
+}
+.legal-page section li + li {
+  margin-top: 6px;
+}
+.legal-page section a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 4px;
+}
+.legal-page section a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+.legal-page strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.legal-code {
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 0.92em;
+  color: var(--ink);
+}
+.legal-back {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+.easter-egg {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(16 31 54 / 72%);
+}
+.easter-egg > div {
+  max-width: 420px;
+  padding: 28px 30px;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+  box-shadow: 4px 5px 0 var(--wash);
+  transform: rotate(-0.65deg);
+}
+.easter-egg h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+.easter-egg p {
+  color: var(--quiet);
+  line-height: 1.6;
+}
+.easter-egg p + p {
+  margin-top: 14px;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 12px;
+}

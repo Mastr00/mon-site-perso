@@ -1,10 +1,10 @@
+import { SITE_URL, MAIL_LINK, GITHUB_URL, LINKEDIN_URL, PERSON_ID } from '@/lib/site';
 import Head from 'next/head';
-import { fr } from '../locales/fr';
-import { en } from '../locales/en';
-import type { Locale } from '../types';
+import { fr } from '@/locales/fr';
+import { en } from '@/locales/en';
+import type { Locale } from '@/types';
 import { useRouter } from 'next/router';
 
-const SITE_URL = 'https://mmsa.app';
 const DEFAULT_KEYWORDS = [
   'Mehdi Mamdouh',
   'Polytech Nice Sophia',
@@ -67,7 +67,7 @@ export default function SEO({
     '@graph': [
       {
         '@type': 'Person',
-        '@id': `${SITE_URL}/#mehdi-mamdouh`,
+        '@id': PERSON_ID,
         name: 'Mehdi Mamdouh',
         givenName: 'Mehdi',
         familyName: 'Mamdouh',
@@ -75,7 +75,7 @@ export default function SEO({
         image: `${SITE_URL}/images/profile.jpeg`,
         jobTitle: copy.cv.role,
         description: copy.seo.home.description,
-        email: 'mailto:mehdimamdouh20@gmail.com',
+        email: MAIL_LINK,
         homeLocation: {
           '@type': 'Place',
           name: 'Nice, France',
@@ -111,7 +111,7 @@ export default function SEO({
           'FabLab',
           'Fabrication numérique',
         ],
-        sameAs: ['https://github.com/Mastr00', 'https://www.linkedin.com/in/mehdi-mamdouh/'],
+        sameAs: [GITHUB_URL, LINKEDIN_URL],
         mainEntityOfPage: SITE_URL,
       },
       {
@@ -123,7 +123,7 @@ export default function SEO({
         inLanguage: ['fr-FR', 'en-GB'],
         description: copy.seo.home.description,
         publisher: {
-          '@id': `${SITE_URL}/#mehdi-mamdouh`,
+          '@id': PERSON_ID,
         },
       },
       {
@@ -137,7 +137,7 @@ export default function SEO({
           '@id': `${SITE_URL}/#website`,
         },
         about: {
-          '@id': `${SITE_URL}/#mehdi-mamdouh`,
+          '@id': PERSON_ID,
         },
         primaryImageOfPage: {
           '@type': 'ImageObject',

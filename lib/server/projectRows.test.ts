@@ -1,5 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { rowToProject, projectToRow, readMetrics, type ProjectRow } from './supabase';
+import {
+  rowToProject,
+  rowToAdminProject,
+  projectToRow,
+  readMetrics,
+  type ProjectRow,
+} from './projectRows';
 
 describe('rowToProject', () => {
   const fullRow: ProjectRow = {
@@ -36,6 +42,18 @@ describe('rowToProject', () => {
     expect(p.idea).toEqual({ fr: 'Idée FR', en: 'Idea EN' });
     expect(p.tags).toEqual(['React', 'Next.js']);
     expect(p.hardware).toEqual(['ESP32', 'OLED']);
+  });
+
+  it('keeps publication state and order in admin responses only', () => {
+    const draft: ProjectRow = { ...fullRow, published: false, display_order: 0 };
+    const publicProject = rowToProject(draft);
+    expect(publicProject).not.toHaveProperty('published');
+    expect(publicProject).not.toHaveProperty('displayOrder');
+    expect(rowToAdminProject(draft)).toEqual({
+      ...publicProject,
+      published: false,
+      displayOrder: 0,
+    });
   });
 
   it('coerces nullable text columns to empty strings', () => {

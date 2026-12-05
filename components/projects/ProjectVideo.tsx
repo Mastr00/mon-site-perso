@@ -1,5 +1,5 @@
-import { useLanguage } from '../context/LanguageContext';
-import type { ProjectVideo as Video } from '../lib/projectMedia';
+import { useLanguage } from '@/context/LanguageContext';
+import type { ProjectVideo as Video } from '@/lib/projects/media';
 
 export default function ProjectVideo({ video, title }: { video: Video; title: string }) {
   const { t } = useLanguage();

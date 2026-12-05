@@ -1,4 +1,4 @@
-import SEO from '../components/SEO';
+import SEO from '@/components/layout/SEO';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import {
@@ -6,10 +6,10 @@ import {
   matchesCategory,
   projectCategories,
   readCategory,
-} from '../lib/projectCategories';
-import { fetchPublishedProjects } from '../lib/supabase';
-import ProjectCard from '../components/ProjectCard';
-import type { Project } from '../types';
+} from '@/lib/projects/categories';
+import { fetchPublishedProjects } from '@/lib/server/projectRepository';
+import ProjectCard from '@/components/projects/ProjectCard';
+import type { Project } from '@/lib/projects/types';
 import { useLanguage } from '../context/LanguageContext';
 
 export async function getStaticProps() {

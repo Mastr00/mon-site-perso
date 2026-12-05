@@ -1,10 +1,11 @@
 import Image from 'next/image';
+import type { GithubUser } from '@/lib/server/github';
 import { motion } from 'framer-motion';
 import { Github, Users, BookMarked, ExternalLink } from 'lucide-react';
 
-// `githubUser` comes pre-fetched from getServerSideProps via lib/github.ts
+// `githubUser` comes pre-fetched from getServerSideProps by the dashboard route
 // so the dashboard renders instantly with no client-side spinner.
-export default function GithubWidget({ githubUser }) {
+export default function GithubWidget({ githubUser }: { githubUser: GithubUser | null }) {
   if (!githubUser) {
     return (
       <div className="p-6 bg-red-50 dark:bg-red-900/10 border border-red-200 dark:border-red-900/50 rounded-sm flex items-center justify-center text-red-500">

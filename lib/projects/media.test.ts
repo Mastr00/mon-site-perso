@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readProjectVideo } from './projectMedia';
+import { readProjectVideo } from './media';
 
 describe('readProjectVideo', () => {
   it('turns YouTube links into a nocookie embed', () => {
@@ -17,6 +17,13 @@ describe('readProjectVideo', () => {
     expect(readProjectVideo('/images/projects/demo.gif')).toEqual({
       kind: 'image',
       src: '/images/projects/demo.gif',
+    });
+  });
+
+  it('keeps the query string and fragment on local video files', () => {
+    expect(readProjectVideo('/media/demo.mp4?v=2#t=4')).toEqual({
+      kind: 'file',
+      src: '/media/demo.mp4?v=2#t=4',
     });
   });
 

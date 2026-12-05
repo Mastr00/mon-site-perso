@@ -1,3 +1,4 @@
+import { SITE_URL } from '../site';
 export type ProjectVideo =
   | { kind: 'youtube'; src: string }
   | { kind: 'file'; src: string }
@@ -19,27 +20,27 @@ function youtubeId(url: URL): string | null {
   return id && YOUTUBE_ID.test(id) ? id : null;
 }
 
-/**
- * Turns the URL stored for a project into something the page can render:
- * a privacy-friendly YouTube embed, a <video> file or an animated image.
- * Returns null for anything else so that a typo never breaks the page.
- */
-export function readProjectVideo(value: string): ProjectVideo | null {
+export function readProjectAsset(value: string): URL | null {
   const raw = value.trim();
   if (!raw) return null;
-  let url: URL;
   try {
-    url = new URL(raw, 'https://mmsa.app');
+    const url = new URL(raw, SITE_URL);
+    return url.protocol === 'https:' ? url : null;
   } catch {
     return null;
   }
-  if (url.protocol !== 'https:' && !raw.startsWith('/')) return null;
+}
+
+export function readProjectVideo(value: string): ProjectVideo | null {
+  const url = readProjectAsset(value);
+  if (!url) return null;
 
   const id = youtubeId(url);
   if (id) return { kind: 'youtube', src: `https://www.youtube-nocookie.com/embed/${id}` };
 
   const path = url.pathname.toLowerCase();
-  const src = raw.startsWith('/') ? url.pathname : url.href;
+  const local = value.trim().startsWith('/') && url.origin === SITE_URL;
+  const src = local ? `${url.pathname}${url.search}${url.hash}` : url.href;
   if (/\.(mp4|webm)$/.test(path)) return { kind: 'file', src };
   if (/\.(gif|webp|png|jpe?g)$/.test(path)) return { kind: 'image', src };
   return null;

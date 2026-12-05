@@ -1,8 +1,15 @@
 import '../styles/globals.css';
+import '../styles/portfolio.css';
+import '../styles/project-story.css';
+import '../styles/contact.css';
+import '../styles/resume.css';
+import '../styles/secondary.css';
+import '../styles/responsive.css';
+import '../styles/print.css';
 import { UserProvider } from '@auth0/nextjs-auth0/client';
 import { Inter, JetBrains_Mono } from 'next/font/google';
-import NavBar from '../components/NavBar';
-import Footer from '../components/Footer';
+import NavBar from '@/components/layout/NavBar';
+import Footer from '@/components/layout/Footer';
 import { LanguageProvider } from '../context/LanguageContext';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';

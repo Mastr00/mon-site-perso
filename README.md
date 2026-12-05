@@ -41,9 +41,9 @@ The project doubles as a reference for a modern, secure, end-to-end TypeScript s
 | Layer            | Technology                                                                 |
 | ---------------- | -------------------------------------------------------------------------- |
 | Framework        | [Next.js 15](https://nextjs.org/) (Pages Router), [React 18](https://react.dev/) |
-| Language         | [TypeScript 5](https://www.typescriptlang.org/)                            |
+| Language        | [TypeScript 6](https://www.typescriptlang.org/)                            |
 | Styling          | [Tailwind CSS 3](https://tailwindcss.com/), [Framer Motion](https://www.framer.com/motion/) |
-| UI primitives    | [Lucide Icons](https://lucide.dev/), [react-parallax-tilt](https://github.com/mkosir/react-parallax-tilt) |
+| UI primitives    | [Lucide Icons](https://lucide.dev/) |
 | Authentication   | [Auth0](https://auth0.com/) (`@auth0/nextjs-auth0` v2, OIDC)               |
 | Database         | [Supabase](https://supabase.com/) (Postgres + Storage + RLS)               |
 | Forms            | [Formspree](https://formspree.io/)                                         |
@@ -59,26 +59,25 @@ The project doubles as a reference for a modern, secure, end-to-end TypeScript s
 
 ```
 mon-site-perso/
-├── pages/                  # Next.js Pages Router (routes)
-│   ├── api/                # Serverless API routes
-│   │   ├── auth/           # Auth0 [...auth0] handler
-│   │   ├── projects/       # CRUD endpoints, owner-only writes
-│   │   └── upload-image.ts # Rate-limited image upload to Supabase
-│   ├── projects/[id].tsx   # Project detail (SSG + ISR)
-│   ├── portfolio.tsx
-│   ├── dashboard.tsx       # Auth0-protected admin UI (GSSP)
-│   └── ...                 # index, cv, contact, 404, 500
-├── components/             # Reusable UI components
-├── lib/                    # Server-side utilities
-│   ├── supabase.ts         # Typed client + row mappers
-│   ├── github.ts           # Cached GitHub user fetch (5 min in-memory)
-│   ├── rateLimit.ts        # In-memory token bucket
-│   └── apiAuth.ts          # API authorisation helper
-├── context/                # React contexts (Language, Theme)
-├── public/                 # Static assets
-├── styles/                 # Global CSS
+├── pages/                  # Pages Router: public routes, dashboard, API handlers
+├── components/
+│   ├── layout/             # Navigation, footer, legal page shell and SEO
+│   ├── projects/           # Project cards, photos, schematics and video
+│   └── dashboard/          # Admin list, editor, form state and requests
+├── lib/
+│   ├── projects/           # Shared project types, categories and media URLs
+│   └── server/             # Supabase clients, project queries, row mapping and admin auth
+├── locales/                # French and English copy
+├── context/                # Language context
+├── styles/                 # Design tokens, page styles, responsive and print rules
+├── supabase/migrations/    # Database changes, including optional project media
+├── public/                 # Static assets and CV downloads
 └── .github/workflows/ci.yml
 ```
+
+### Project media
+
+Apply `supabase/migrations/20261205_project_media.sql` before editing optional media on a new database. The editor accepts YouTube links, MP4/WebM files or GIFs, a schematic image, and key figures in the format `value | French label | English label`. Public pages render these sections when populated. The dashboard includes drafts and keeps their publication status and display order after saving.
 
 ### Request flow
 
@@ -93,7 +92,7 @@ Visitor  ──►  Vercel Edge  ──►  Next.js (SSG / SSR / API)
 
 ### Prerequisites
 
-- **Node.js 20+** (Node 24 recommended — matches CI)
+- **Node.js 20+** (Node 24 also works)
 - **npm 10+**
 - An **Auth0** tenant (free tier sufficient)
 - A **Supabase** project (free tier sufficient)

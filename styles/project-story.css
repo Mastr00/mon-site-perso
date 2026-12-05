@@ -1,0 +1,163 @@
+.project-story {
+  max-width: 1120px;
+}
+.back-link {
+  margin-bottom: 18px;
+}
+.story-head .page-heading > p {
+  max-width: 68ch;
+}
+.story-actions {
+  margin-block: 20px;
+}
+.story-cover:has(.project-viewer) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(24px, 5vw, 80px);
+}
+.project-viewer {
+  padding: 8px;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+}
+.story-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.35;
+  cursor: zoom-in;
+}
+.story-image img {
+  object-fit: cover;
+}
+.project-viewer.is-contained .story-image {
+  aspect-ratio: 1.6;
+  background: white;
+}
+.project-viewer.is-contained .story-image img {
+  object-fit: contain;
+}
+.story-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  margin-top: 32px;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+}
+.story-metrics > div {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+  box-shadow: -1px 0 0 var(--rule);
+}
+.story-metrics dd {
+  font-family: var(--font-jetbrains), monospace;
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+}
+.story-metrics dt {
+  font-size: 13px;
+  color: var(--quiet);
+}
+.story-video {
+  padding: 8px;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+}
+.story-video :is(iframe, video, img) {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: var(--wash);
+}
+.story-video img {
+  aspect-ratio: auto;
+}
+.photo-open {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: 13px;
+}
+.photo-dialog {
+  margin: auto;
+  width: min(94vw, 1280px);
+  max-height: 94dvh;
+  background: var(--sheet);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+}
+.photo-dialog::backdrop {
+  background: rgb(5 20 40 / 84%);
+}
+body:has(.photo-dialog[open]) {
+  overflow: hidden;
+}
+.photo-sheet {
+  padding: 0 10px 10px;
+}
+.photo-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-left: 4px;
+}
+.photo-toolbar h2 {
+  font:
+    500 14px/1.4 var(--font-jetbrains),
+    monospace;
+}
+.photo-toolbar button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+}
+.photo-full {
+  position: relative;
+  height: min(77dvh, 900px);
+  background: var(--wash);
+}
+.photo-full img {
+  object-fit: contain;
+}
+.story-body {
+  margin-top: 32px;
+  padding-top: 32px;
+  display: grid;
+  grid-template-columns: 1fr 2.3fr;
+  gap: 48px;
+}
+.story-body section + section {
+  margin-top: 28px;
+}
+.story-body h2,
+.resume-columns h2 {
+  font-size: clamp(23px, 2.25vw, 30px);
+  line-height: 1.12;
+  margin-bottom: 12px;
+}
+.story-body aside h2,
+.resume-columns aside h2 {
+  font-size: 20px;
+}
+.story-body aside ul {
+  font:
+    13px/1.9 var(--font-jetbrains),
+    monospace;
+  color: var(--quiet);
+}
+.story-body p {
+  white-space: pre-line;
+}

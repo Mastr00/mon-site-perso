@@ -1,0 +1,92 @@
+.resume {
+  max-width: 1040px;
+}
+.resume-header,
+.resume-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.resume-header {
+  margin-bottom: 24px;
+}
+.resume-header .discipline {
+  margin-bottom: 10px;
+}
+.resume-header img {
+  width: clamp(76px, 10vw, 114px);
+  height: auto;
+  aspect-ratio: 114/138;
+  object-fit: cover;
+}
+.resume-intro {
+  padding-block: 22px;
+}
+.resume-intro > p {
+  max-width: 68ch;
+  font-size: 16px;
+}
+.resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  flex-shrink: 0;
+}
+.resume-columns {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: clamp(30px, 7vw, 100px);
+  padding-top: 30px;
+}
+.resume-columns section + section {
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
+  margin-top: 28px;
+}
+.resume-columns section > div + div,
+.resume-columns dl > div + div {
+  margin-top: 16px;
+}
+.resume-columns h3 {
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.4;
+  margin-block: 5px;
+}
+.resume-columns ul {
+  list-style: disc;
+  padding-left: 1.1em;
+  margin-top: 8px;
+}
+.resume-columns li + li {
+  margin-top: 4px;
+}
+.date-line {
+  color: var(--quiet);
+  font-size: 12px;
+}
+.resume-columns dt {
+  font-weight: 600;
+}
+.resume-projects {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
+}
+.resume-projects dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 32px;
+}
+.resume-columns .resume-projects dl > div {
+  margin: 0;
+}
+.resume-languages > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+}
+.resume-columns .resume-languages > div + div {
+  margin-top: 4px;
+}

@@ -1,7 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { createAdminClient } from '../../lib/supabase';
-import { requireAdmin } from '../../lib/apiAuth';
-import { rateLimit } from '../../lib/rateLimit';
+import { createAdminClient } from '@/lib/server/supabase';
+import { requireAdmin } from '@/lib/server/adminAuth';
+import { rateLimit } from '@/lib/server/rateLimit';
 
 export const config = {
   api: {

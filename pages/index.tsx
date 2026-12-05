@@ -1,10 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Download } from 'lucide-react';
-import SEO from '../components/SEO';
-import ProjectCard, { type ProjectSummary } from '../components/ProjectCard';
+import SEO from '@/components/layout/SEO';
+import ProjectCard from '@/components/projects/ProjectCard';
+import type { ProjectSummary } from '@/lib/projects/presentation';
 import { useLanguage } from '../context/LanguageContext';
-import { fetchPublishedProjects } from '../lib/supabase';
+import { fetchPublishedProjects } from '@/lib/server/projectRepository';
 
 type HomeProps = { trail: boolean; selection: ProjectSummary[] };
 

@@ -1,8 +1,9 @@
+import { SITE_URL, SITE_EMAIL, MAIL_LINK, GITHUB_URL, LINKEDIN_URL } from '@/lib/site';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Download, Printer } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import SEO from '../components/SEO';
+import SEO from '@/components/layout/SEO';
 
 export default function CV() {
   const { t, locale } = useLanguage();
@@ -71,30 +72,20 @@ export default function CV() {
             <section>
               <h2>{t.nav.contact}</h2>
               <address>
-                <a className="text-link" href="mailto:mehdimamdouh20@gmail.com">
-                  mehdimamdouh20@gmail.com
+                <a className="text-link" href={MAIL_LINK}>
+                  {SITE_EMAIL}
                 </a>
                 <span>06000 Nice · {t.cv.licenseType}</span>
                 <span>
-                  <a className="text-link" href="https://mmsa.app">
+                  <a className="text-link" href={SITE_URL}>
                     mmsa.app
                   </a>
                   {' · '}
-                  <a
-                    className="text-link"
-                    href="https://github.com/Mastr00"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
+                  <a className="text-link" href={GITHUB_URL} target="_blank" rel="noreferrer">
                     GitHub
                   </a>{' '}
                   ·{' '}
-                  <a
-                    className="text-link"
-                    href="https://www.linkedin.com/in/mehdi-mamdouh/"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
+                  <a className="text-link" href={LINKEDIN_URL} target="_blank" rel="noreferrer">
                     LinkedIn
                   </a>
                 </span>
