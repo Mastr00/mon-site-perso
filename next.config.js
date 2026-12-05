@@ -8,6 +8,8 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https:",
   "font-src 'self' data:",
+  "media-src 'self' https:",
+  'frame-src https://www.youtube-nocookie.com',
   "connect-src 'self' https://*.supabase.co https://vitals.vercel-insights.com https://formspree.io",
   "form-action 'self' https://formspree.io",
   "frame-ancestors 'none'",

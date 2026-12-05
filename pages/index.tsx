@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Download } from 'lucide-react';
 import SEO from '../components/SEO';
 import ProjectCard, { type ProjectSummary } from '../components/ProjectCard';
 import { useLanguage } from '../context/LanguageContext';
@@ -47,6 +47,10 @@ export default function Home({ trail, selection }: HomeProps) {
                 {t.home.heroBtn}
                 <ArrowRight size={18} aria-hidden="true" />
               </Link>
+              <a className="text-link" href={`/cv/mehdi-mamdouh-${locale}.pdf`} download>
+                <Download size={16} aria-hidden="true" />
+                {t.home.cvBtn}
+              </a>
               <Link className="text-link" href="/contact">
                 {t.home.contactBtn}
               </Link>

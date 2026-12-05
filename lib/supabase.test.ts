@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { rowToProject, projectToRow, type ProjectRow } from './supabase';
+import { rowToProject, projectToRow, readMetrics, type ProjectRow } from './supabase';
 
 describe('rowToProject', () => {
   const fullRow: ProjectRow = {
@@ -110,5 +110,67 @@ describe('projectToRow', () => {
     const row = projectToRow({ id: 'x', tags: [], hardware: [] });
     expect(row.tags).toEqual([]);
     expect(row.hardware).toEqual([]);
+  });
+});
+
+describe('media fields', () => {
+  const base = rowToProject({
+    id: 'm',
+    title_fr: 'A',
+    title_en: 'B',
+    desc_fr: '',
+    desc_en: '',
+    desc_short_fr: '',
+    desc_short_en: '',
+    idea_fr: null,
+    idea_en: null,
+    challenges_fr: null,
+    challenges_en: null,
+    solution_fr: null,
+    solution_en: null,
+    tags: [],
+    demo: null,
+    repo: null,
+    image: null,
+    hardware: [],
+    published: true,
+    display_order: 0,
+    created_at: '',
+    updated_at: '',
+  });
+
+  it('defaults when the columns do not exist yet', () => {
+    expect(base.video).toBe('');
+    expect(base.schematic).toBe('');
+    expect(base.metrics).toEqual([]);
+  });
+
+  it('keeps only well-formed metrics', () => {
+    expect(
+      readMetrics([
+        { value: ' 12 h ', label: { fr: 'Autonomie', en: 'Battery life' } },
+        { value: '', label: { fr: 'Vide', en: 'Empty' } },
+        { value: '30 fps' },
+        'nope',
+        null,
+      ])
+    ).toEqual([
+      { value: '12 h', label: { fr: 'Autonomie', en: 'Battery life' } },
+      { value: '30 fps', label: { fr: '', en: '' } },
+    ]);
+    expect(readMetrics('not an array')).toEqual([]);
+  });
+
+  it('writes media fields only when provided', () => {
+    expect(projectToRow({ id: 'x' })).not.toHaveProperty('video');
+    const row = projectToRow({
+      id: 'x',
+      video: 'https://youtu.be/abc',
+      schematic: '',
+      metrics: [{ value: '1 Hz', label: { fr: 'Fréquence', en: 'Rate' } }],
+    });
+    expect(row.video).toBe('https://youtu.be/abc');
+    expect(row.schematic).toBe('');
+    expect(row.metrics).toEqual([{ value: '1 Hz', label: { fr: 'Fréquence', en: 'Rate' } }]);
   });
 });

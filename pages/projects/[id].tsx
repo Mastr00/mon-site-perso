@@ -3,6 +3,8 @@ import { useRouter } from 'next/router';
 import { ArrowLeft, ArrowUpRight, Github } from 'lucide-react';
 import { projectText, projectTitle } from '../../components/ProjectCard';
 import ProjectViewer from '../../components/ProjectViewer';
+import ProjectVideo from '../../components/ProjectVideo';
+import { readProjectVideo } from '../../lib/projectMedia';
 import { categoryUrl, readCategory } from '../../lib/projectCategories';
 import { fetchPublishedProjects, fetchPublishedProjectById } from '../../lib/supabase';
 import type { Project } from '../../types';
@@ -53,6 +55,8 @@ export default function ProjectDetail({ project }: { project: Project }) {
     ? project.image
     : `https://mmsa.app${project.image}`;
   const seoDescription = descStr || projectText(project.desc, locale);
+  const video = readProjectVideo(project.video ?? '');
+  const metrics = project.metrics ?? [];
 
   return (
     <>
@@ -121,6 +125,16 @@ export default function ProjectDetail({ project }: { project: Project }) {
             <ProjectViewer key={project.id} src={project.image} title={cleanTitle} />
           )}
         </div>
+        {metrics.length > 0 && (
+          <dl className="story-metrics" aria-label={t.portfolio.metrics}>
+            {metrics.map((metric) => (
+              <div key={`${metric.value}-${metric.label.fr}`}>
+                <dt>{projectText(metric.label, locale)}</dt>
+                <dd>{metric.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
         <div className="story-body">
           <aside>
             <h2>{t.portfolio.hardware}</h2>
@@ -142,6 +156,25 @@ export default function ProjectDetail({ project }: { project: Project }) {
                 )
               );
             })}
+            {video && (
+              <section>
+                <h2>{t.portfolio.inAction}</h2>
+                <ProjectVideo video={video} title={cleanTitle} />
+              </section>
+            )}
+            {project.schematic && (
+              <section>
+                <h2>{t.portfolio.schematic}</h2>
+                <ProjectViewer
+                  key={`${project.id}-schematic`}
+                  src={project.schematic}
+                  title={`${t.portfolio.schematic} — ${cleanTitle}`}
+                  enlargeLabel={t.portfolio.enlargeSchematic}
+                  fit="contain"
+                  priority={false}
+                />
+              </section>
+            )}
           </div>
         </div>
       </article>

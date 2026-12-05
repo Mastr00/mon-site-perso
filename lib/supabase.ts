@@ -1,5 +1,5 @@
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
-import type { Project } from '../types';
+import type { Project, ProjectMetric } from '../types';
 
 // Lazy init — on ne crée pas les clients au chargement du module pour que
 // `next build` puisse analyser les pages même si les variables d'env ne sont
@@ -52,11 +52,29 @@ export type ProjectRow = {
   repo: string | null;
   image: string | null;
   hardware: string[];
+  // Optional until supabase/migrations/20261205_project_media.sql is applied.
+  video?: string | null;
+  schematic?: string | null;
+  metrics?: unknown;
   published: boolean;
   display_order: number;
   created_at: string;
   updated_at: string;
 };
+
+// Ne garde que les chiffres clés bien formés (la colonne jsonb n'est pas typée).
+export function readMetrics(value: unknown): ProjectMetric[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((item) => {
+    if (!item || typeof item !== 'object') return [];
+    const { value: metricValue, label } = item as Record<string, unknown>;
+    if (typeof metricValue !== 'string' || !metricValue.trim()) return [];
+    const labels = (label ?? {}) as Record<string, unknown>;
+    const fr = typeof labels.fr === 'string' ? labels.fr : '';
+    const en = typeof labels.en === 'string' ? labels.en : '';
+    return [{ value: metricValue.trim(), label: { fr, en } }];
+  });
+}
 
 // Convertit une row DB en shape applicative (bilingue imbriqué)
 export function rowToProject(row: ProjectRow): Project {
@@ -73,6 +91,9 @@ export function rowToProject(row: ProjectRow): Project {
     repo: row.repo ?? '',
     image: row.image ?? '',
     hardware: row.hardware,
+    video: row.video ?? '',
+    schematic: row.schematic ?? '',
+    metrics: readMetrics(row.metrics),
   };
 }
 
@@ -145,6 +166,9 @@ export function projectToRow(p: ProjectInput): Partial<ProjectRow> {
   if (p.repo !== undefined) row.repo = p.repo;
   if (p.image !== undefined) row.image = p.image;
   if (p.hardware !== undefined) row.hardware = p.hardware;
+  if (p.video !== undefined) row.video = p.video;
+  if (p.schematic !== undefined) row.schematic = p.schematic;
+  if (p.metrics !== undefined) row.metrics = readMetrics(p.metrics);
   if (p.published !== undefined) row.published = p.published;
   if (p.displayOrder !== undefined) row.display_order = p.displayOrder;
   return row;

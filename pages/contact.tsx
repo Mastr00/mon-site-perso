@@ -36,7 +36,17 @@ export default function Contact() {
                 <span>mehdimamdouh20@gmail.com</span>
                 <ArrowUpRight size={16} />
               </a>
+              <a
+                className="text-link"
+                href="https://www.linkedin.com/in/mehdi-mamdouh/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span>LinkedIn</span>
+                <ArrowUpRight size={16} />
+              </a>
               <span>Nice, France</span>
+              <span className="response-time">{t.contact.responseTime}</span>
             </address>
           </header>
           <form

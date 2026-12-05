@@ -1,9 +1,12 @@
+import Image from 'next/image';
 import Link from 'next/link';
+import { useUser } from '@auth0/nextjs-auth0/client';
 import { useLanguage } from '../context/LanguageContext';
 import { useState, useRef } from 'react';
 
 export default function Footer() {
   const { t } = useLanguage();
+  const { user } = useUser();
   const [easterEggCount, setEasterEggCount] = useState(0);
   const [showEasterEgg, setShowEasterEgg] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -38,7 +41,17 @@ export default function Footer() {
 
       <footer className="site-footer">
         <div className="page-width footer-inner">
-          <p onClick={handleEasterEgg}>© {new Date().getFullYear()} Mehdi Mamdouh</p>
+          <div className="footer-brand">
+            <a
+              className="footer-login"
+              href={user ? '/api/auth/logout' : '/api/auth/login'}
+              aria-label={user ? t.nav.logout : t.nav.login}
+              title={user ? t.nav.logout : t.nav.login}
+            >
+              <Image src="/logo.png" width={20} height={20} alt="" />
+            </a>
+            <p onClick={handleEasterEgg}>© {new Date().getFullYear()} Mehdi Mamdouh</p>
+          </div>
           <div className="footer-social">
             <a href="https://github.com/Mastr00" target="_blank" rel="noreferrer">
               GitHub

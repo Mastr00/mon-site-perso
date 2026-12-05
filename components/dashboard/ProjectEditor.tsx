@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Save, Trash2, Upload, X, Loader2 } from 'lucide-react';
-import type { Project } from '../../types';
+import type { Project, ProjectMetric } from '../../types';
 
 type FormState = {
   id: string;
@@ -21,9 +21,27 @@ type FormState = {
   demo: string;
   repo: string;
   image: string;
+  video: string;
+  schematic: string;
+  metrics: string;
   published: boolean;
   displayOrder: number;
 };
+
+type UploadField = 'image' | 'schematic' | 'video';
+
+// Une ligne par chiffre clé : « valeur | libellé FR | libellé EN ».
+function metricsToText(metrics: ProjectMetric[]): string {
+  return metrics.map((m) => [m.value, m.label.fr, m.label.en].join(' | ')).join('\n');
+}
+
+function textToMetrics(text: string): ProjectMetric[] {
+  return text
+    .split('\n')
+    .map((line) => line.split('|').map((part) => part.trim()))
+    .filter(([value]) => value)
+    .map(([value, fr = '', en = '']) => ({ value, label: { fr, en: en || fr } }));
+}
 
 const empty: FormState = {
   id: '',
@@ -44,6 +62,9 @@ const empty: FormState = {
   demo: '',
   repo: '',
   image: '',
+  video: '',
+  schematic: '',
+  metrics: '',
   published: true,
   displayOrder: 0,
 };
@@ -68,6 +89,9 @@ function projectToForm(p: Project & { published?: boolean; displayOrder?: number
     demo: p.demo,
     repo: p.repo,
     image: p.image,
+    video: p.video ?? '',
+    schematic: p.schematic ?? '',
+    metrics: metricsToText(p.metrics ?? []),
     published: p.published ?? true,
     displayOrder: p.displayOrder ?? 0,
   };
@@ -93,6 +117,9 @@ function formToPayload(f: FormState) {
     demo: f.demo,
     repo: f.repo,
     image: f.image,
+    video: f.video.trim(),
+    schematic: f.schematic.trim(),
+    metrics: textToMetrics(f.metrics),
     published: f.published,
     displayOrder: Number(f.displayOrder) || 0,
   };
@@ -109,7 +136,7 @@ type Props = {
 export default function ProjectEditor({ project, mode, onSaved, onDeleted, onCancel }: Props) {
   const [form, setForm] = useState<FormState>(empty);
   const [busy, setBusy] = useState(false);
-  const [uploading, setUploading] = useState(false);
+  const [uploading, setUploading] = useState<UploadField | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -164,12 +191,12 @@ export default function ProjectEditor({ project, mode, onSaved, onDeleted, onCan
     }
   }
 
-  async function handleImageUpload(file: File) {
+  async function handleImageUpload(file: File, field: UploadField) {
     if (file.size > 5 * 1024 * 1024) {
       setError('Image trop lourde (max 5 Mo)');
       return;
     }
-    setUploading(true);
+    setUploading(field);
     setError(null);
     try {
       const dataBase64 = await fileToBase64(file);
@@ -183,12 +210,33 @@ export default function ProjectEditor({ project, mode, onSaved, onDeleted, onCan
         throw new Error(j.error || `HTTP ${res.status}`);
       }
       const j = (await res.json()) as { publicUrl: string };
-      set('image', j.publicUrl);
+      set(field, j.publicUrl);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
-      setUploading(false);
+      setUploading(null);
     }
+  }
+
+  function uploadButton(field: UploadField, label: string, accept: string) {
+    const busyHere = uploading === field;
+    return (
+      <label className="inline-flex items-center gap-2 px-3 py-2 bg-cyber-100 dark:bg-cyber-800 border border-cyber-200 dark:border-cyber-700 rounded-sm cursor-pointer hover:border-cyber-accent/50 w-fit">
+        {busyHere ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}
+        <span className="text-sm">{busyHere ? 'Envoi…' : label}</span>
+        <input
+          type="file"
+          accept={accept}
+          className="hidden"
+          disabled={uploading !== null}
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            if (f) handleImageUpload(f, field);
+            e.currentTarget.value = '';
+          }}
+        />
+      </label>
+    );
   }
 
   return (
@@ -378,20 +426,7 @@ export default function ProjectEditor({ project, mode, onSaved, onDeleted, onCan
             className={inputCls}
             placeholder="/images/projects/… ou https://…"
           />
-          <label className="inline-flex items-center gap-2 px-3 py-2 bg-cyber-100 dark:bg-cyber-800 border border-cyber-200 dark:border-cyber-700 rounded-sm cursor-pointer hover:border-cyber-accent/50 w-fit">
-            {uploading ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}
-            <span className="text-sm">{uploading ? 'Envoi…' : 'Uploader une image'}</span>
-            <input
-              type="file"
-              accept="image/png,image/jpeg,image/webp,image/gif"
-              className="hidden"
-              onChange={(e) => {
-                const f = e.target.files?.[0];
-                if (f) handleImageUpload(f);
-                e.currentTarget.value = '';
-              }}
-            />
-          </label>
+          {uploadButton('image', 'Uploader une image', 'image/png,image/jpeg,image/webp,image/gif')}
           {form.image && (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -401,6 +436,48 @@ export default function ProjectEditor({ project, mode, onSaved, onDeleted, onCan
             />
           )}
         </div>
+      </Field>
+
+      <Field label="Vidéo ou GIF (lien YouTube, fichier .mp4/.webm, ou GIF uploadé)">
+        <div className="flex flex-col gap-2">
+          <input
+            value={form.video}
+            onChange={(e) => set('video', e.target.value)}
+            className={inputCls}
+            placeholder="https://youtu.be/… ou https://…/demo.mp4"
+          />
+          {uploadButton('video', 'Uploader un GIF (max 5 Mo)', 'image/gif')}
+        </div>
+      </Field>
+
+      <Field label="Schéma électrique / PCB (upload ou URL)">
+        <div className="flex flex-col gap-2">
+          <input
+            value={form.schematic}
+            onChange={(e) => set('schematic', e.target.value)}
+            className={inputCls}
+            placeholder="/images/projects/… ou https://…"
+          />
+          {uploadButton('schematic', 'Uploader un schéma', 'image/png,image/jpeg,image/webp')}
+          {form.schematic && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={form.schematic}
+              alt="Aperçu du schéma"
+              className="h-32 w-auto rounded-sm border border-cyber-200 dark:border-cyber-700 object-contain bg-white"
+            />
+          )}
+        </div>
+      </Field>
+
+      <Field label="Chiffres clés — une ligne par chiffre : valeur | libellé FR | libellé EN">
+        <textarea
+          rows={4}
+          value={form.metrics}
+          onChange={(e) => set('metrics', e.target.value)}
+          className={`${inputCls} font-mono`}
+          placeholder={'12 h | Autonomie | Battery life\n30 Hz | Rafraîchissement | Refresh rate'}
+        />
       </Field>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">

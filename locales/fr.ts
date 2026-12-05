@@ -41,8 +41,9 @@ export const fr = {
   home: {
     discipline: 'Électronique et systèmes embarqués',
     intro:
-      'J’étudie l’électronique et les systèmes embarqués à Polytech Nice Sophia. Sur mon établi, j’ai construit un compteur GPS pour le vélo et une station météo autour de l’ESP32.',
+      'Élève ingénieur à Polytech Nice Sophia et FabLab manager à l’Université Côte d’Azur, je conçois des objets électroniques du montage jusqu’au code. Je cherche un stage ou une alternance en systèmes embarqués.',
     heroBtn: 'Voir mes projets',
+    cvBtn: 'Télécharger mon CV',
     contactBtn: 'M’écrire',
     trailCaption: 'Prototype sur plaque d’essai',
     screenNote: 'Écran TFT de 2 pouces',
@@ -74,6 +75,11 @@ export const fr = {
     filterLabel: 'Filtrer les projets',
     embedded: 'Embarqué',
     empty: 'Aucun projet à afficher dans cette sélection.',
+    metrics: 'Chiffres clés',
+    inAction: 'En fonctionnement',
+    schematic: 'Schéma et PCB',
+    enlargeSchematic: 'Agrandir le schéma',
+    videoTitle: 'Vidéo du prototype',
   },
   // Contact
   contact: {
@@ -96,6 +102,7 @@ export const fr = {
     successTitle: 'Message envoyé !',
     successText: 'Merci pour votre message. Je vous répondrai par e-mail.',
     backHome: 'Retour à l’accueil',
+    responseTime: 'Je réponds en général sous 48 h.',
     error: 'L’envoi a échoué. Réessayez dans un instant.',
   },
   // CV

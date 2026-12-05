@@ -43,8 +43,9 @@ export const en: Translations = {
   home: {
     discipline: 'Electronics & embedded systems',
     intro:
-      'I study electronics and embedded systems at Polytech Nice Sophia. On my workbench, I’ve built a cycling GPS and a weather station using the ESP32.',
+      'Engineering student at Polytech Nice Sophia and FabLab manager at Université Côte d’Azur, I design electronic devices from the breadboard to the code. I’m looking for an internship or a work-study position in embedded systems.',
     heroBtn: 'See my projects',
+    cvBtn: 'Download my CV',
     contactBtn: 'Get in touch',
     trailCaption: 'Breadboard prototype',
     screenNote: '2″ TFT display',
@@ -76,6 +77,11 @@ export const en: Translations = {
     filterLabel: 'Filter projects',
     embedded: 'Embedded',
     empty: 'There are no projects in this selection.',
+    metrics: 'Key figures',
+    inAction: 'In action',
+    schematic: 'Schematic and PCB',
+    enlargeSchematic: 'Enlarge schematic',
+    videoTitle: 'Prototype video',
   },
   // Contact
   contact: {
@@ -98,6 +104,7 @@ export const en: Translations = {
     successTitle: 'Message Sent!',
     successText: 'Thanks for your message. I’ll get back to you by email.',
     backHome: 'Back to Home',
+    responseTime: 'I usually reply within 48 hours.',
     error: 'An error occurred. Please try again.',
   },
   // CV

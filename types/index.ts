@@ -5,6 +5,11 @@ export type BilingualText = {
   en: string;
 };
 
+export type ProjectMetric = {
+  value: string;
+  label: BilingualText;
+};
+
 export type Project = {
   id: string;
   title: BilingualText;
@@ -18,6 +23,11 @@ export type Project = {
   repo: string;
   image: string;
   hardware: string[];
+  /** YouTube link, video file (mp4/webm) or animated GIF. */
+  video: string;
+  /** Image of the schematic or PCB. */
+  schematic: string;
+  metrics: ProjectMetric[];
 };
 
 import type { fr } from '../locales/fr';

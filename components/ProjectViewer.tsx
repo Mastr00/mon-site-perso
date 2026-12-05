@@ -3,28 +3,50 @@ import { useId, useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { ProjectPhoto } from './ProjectCard';
 
-export default function ProjectViewer({ src, title }: { src: string; title: string }) {
+type ViewerProps = {
+  src: string;
+  title: string;
+  /** Text of the enlarge button; defaults to "Enlarge photo". */
+  enlargeLabel?: string;
+  /** "contain" keeps the whole picture visible, e.g. for a schematic. */
+  fit?: 'cover' | 'contain';
+  priority?: boolean;
+};
+
+export default function ProjectViewer({
+  src,
+  title,
+  enlargeLabel,
+  fit = 'cover',
+  priority = true,
+}: ViewerProps) {
   const { t } = useLanguage();
+  const label = enlargeLabel ?? t.portfolio.enlarge;
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <div className="project-viewer">
+    <div className={`project-viewer${fit === 'contain' ? ' is-contained' : ''}`}>
       <button
         type="button"
         className="story-image"
         aria-haspopup="dialog"
-        aria-label={`${t.portfolio.enlarge} — ${title}`}
+        aria-label={`${label} — ${title}`}
         onClick={() => {
           dialog.current?.showModal();
           setExpanded(true);
         }}
       >
-        <ProjectPhoto src={src} alt={title} sizes="(min-width: 760px) 48vw, 94vw" priority />
+        <ProjectPhoto
+          src={src}
+          alt={title}
+          sizes="(min-width: 760px) 48vw, 94vw"
+          priority={priority}
+        />
         <span className="photo-open">
           <Expand size={16} aria-hidden="true" />
-          {t.portfolio.enlarge}
+          {label}
         </span>
       </button>
       <dialog

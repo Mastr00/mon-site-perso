@@ -25,11 +25,6 @@ export default function NavBar() {
     { href: '/contact', label: t.nav.contact },
   ];
   if (user) links.push({ href: '/dashboard', label: t.nav.dashboard });
-  const auth = (
-    <a className="account-link" href={user ? '/api/auth/logout' : '/api/auth/login'}>
-      {user ? t.nav.logout : t.nav.login}
-    </a>
-  );
   return (
     <header
       className="masthead"
@@ -70,12 +65,10 @@ export default function NavBar() {
               {label}
             </Link>
           ))}
-          <div className="mobile-account">{auth}</div>
         </div>
         <div className="nav-tools">
           <LanguageToggle />
           <ThemeToggle />
-          <div className="desktop-account">{auth}</div>
           <button
             ref={menuButton}
             className="menu-toggle"
