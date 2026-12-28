@@ -16,6 +16,7 @@ import {
   SKY,
   VIOLET,
   WHITE,
+  Wire,
   YELLOW,
   outline,
 } from './shapes';
@@ -36,23 +37,33 @@ const heat = (distance: number) => {
 };
 
 const trail: Drawing = {
-  plugs: [92, 308, 188],
-  viewBox: '74 -14 252 264',
+  plugs: [124, 276, 160],
+  viewBox: '108 -26 184 280',
   body: (
     <>
-      <Breadboard />
-      <Antenna x={142} y={82} angle={-14} />
-      <Box x={112} y={78} w={62} h={100} fill={BLUE} />
-      <Box x={122} y={120} w={42} h={40} fill={GREY} rx={3} />
-      <Dot x={143} y={98} r={8} fill={YELLOW} />
-      <Box x={110} y={186} w={96} h={32} fill={DARK} />
-      <Box x={118} y={191} w={38} h={22} fill={GREY} rx={3} />
-      <Box x={196} y={64} w={96} h={130} fill={DARK} rx={7} />
-      <Box x={206} y={76} w={76} h={100} fill="#b9f3d2" rx={3} />
-      <Line d="M214 164C222 138 240 150 242 128S266 112 272 88" color={RED} width={5} />
+      <Box x={128} y={54} w={58} h={40} fill={BLUE} />
+      <Box x={160} y={46} w={18} h={14} fill={GREY} rx={2} />
+      <Antenna x={142} y={76} angle={-3} />
+      <Box x={124} y={78} w={152} h={156} fill={BLUE} rx={7} />
+      {[134, 145, 156, 255, 266].flatMap((x) =>
+        Array.from({ length: 13 }, (_, row) => (
+          <circle key={`${x}-${row}`} cx={x} cy={90 + row * 11} r={2.4} fill={WHITE} />
+        ))
+      )}
+      <Wire d="M164 126C142 128 150 168 146 206" color={RED} width={4} />
+      <Wire d="M240 112C268 96 274 142 256 204" color={ORANGE} width={4} />
+      <Wire d="M240 140C258 144 260 172 236 196" color={MINT} width={4} />
+      <Box x={162} y={70} w={84} h={112} fill={DARK} rx={6} />
+      <Box x={170} y={80} w={68} h={86} fill="#b9f3d2" rx={3} />
+      <Line d="M180 154C184 134 200 142 204 124S222 114 226 92" color={RED} width={5} />
       <g className="move move-slide">
-        <Dot x={214} y={164} r={6} fill={YELLOW} />
+        <Dot x={180} y={154} r={6} fill={YELLOW} />
       </g>
+      <Box x={170} y={180} w={68} h={66} fill="#1747b5" rx={5} />
+      <Box x={190} y={187} w={28} h={28} fill={GREY} rx={4} />
+      <Dot x={204} y={201} r={9} fill={DARK} />
+      <Box x={178} y={224} w={20} h={12} fill={RED} rx={3} />
+      <Box x={210} y={224} w={20} h={12} fill={WHITE} rx={3} />
     </>
   ),
 };
