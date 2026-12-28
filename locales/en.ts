@@ -25,34 +25,23 @@ export const en: Translations = {
   },
   // Navigation
   nav: {
-    home: 'Home',
+    home: 'home',
     portfolio: 'Projects',
     cv: 'CV',
-    blog: 'Blog',
     contact: 'Contact',
-    dashboard: 'Dashboard',
+    dashboard: 'Admin',
     login: 'Login',
     logout: 'Logout',
     navigation: 'Main navigation',
-    openMenu: 'Open menu',
-    closeMenu: 'Close menu',
-    lightTheme: 'Use light theme',
-    darkTheme: 'Use dark theme',
   },
   // Home Page
   home: {
-    discipline: 'Electronics & embedded systems',
+    greeting: 'Hi, I’m Mehdi Mamdouh. I build electronic devices.',
     intro:
-      'Engineering student at Polytech Nice Sophia and FabLab manager at Université Côte d’Azur, I design electronic devices from the breadboard to the code. I’m looking for an internship or a work-study position in embedded systems.',
+      'I’m an engineering student at Polytech Nice Sophia, and I run a FabLab at Université Côte d’Azur.',
     heroBtn: 'See my projects',
     cvBtn: 'Download my CV',
     contactBtn: 'Get in touch',
-    trailCaption: 'Breadboard prototype',
-    screenNote: '2″ TFT display',
-    trailAlt:
-      'The TrailNav prototype with its display, antenna and jumper wires connected to a breadboard.',
-    selection: 'Selected projects',
-    allProjects: 'All projects',
   },
   // Portfolio
   portfolio: {
@@ -112,12 +101,12 @@ export const en: Translations = {
     download: 'Download CV (PDF)',
     print: 'Print',
     role: 'Engineering student',
-    objective: 'Seeking an internship or apprenticeship',
+    objective: 'seeking an internship or apprenticeship',
     bio: 'I’m a first-year engineering student at Polytech Nice Sophia, looking for an internship or apprenticeship in industry or R&D. My projects combine electronic design, embedded programming and rapid prototyping. I’m also interested in connected devices and full-stack web development.',
     skills: 'Skills',
     languages: 'Languages',
-    interests: 'Interests',
-    interestsList: 'Photography, cycling and painting.',
+    interests: 'When I’m not soldering',
+    hobbies: { camera: 'Photography', bike: 'Cycling', palette: 'Painting' },
     licenseType: 'Driving licence (category B)',
     experience: 'Work experience',
     education: 'Education',
@@ -207,7 +196,10 @@ export const en: Translations = {
   },
   // Footer
   footer: {
-    email: 'Email',
+    homeCall: 'I’m looking for an internship or apprenticeship in embedded systems.',
+    projectsCall: 'A question about a build?',
+    cvCall: 'Interested in my profile?',
+    nextProject: 'Next project:',
     rights: 'All rights reserved.',
     by: 'by',
     easterEggTitle: 'Well done!',

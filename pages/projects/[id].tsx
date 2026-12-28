@@ -1,5 +1,6 @@
 import ProjectStory from '@/components/projects/ProjectStory';
-import { fetchPublishedProjects, fetchPublishedProjectById } from '@/lib/server/projectRepository';
+import { projectSummary } from '@/lib/projects/presentation';
+import { fetchPublishedProjects } from '@/lib/server/projectRepository';
 
 export default ProjectStory;
 
@@ -21,10 +22,15 @@ export async function getStaticPaths() {
 
 export async function getStaticProps({ params }: { params: { id: string } }) {
   try {
-    const project = await fetchPublishedProjectById(params.id);
-    if (!project) return { notFound: true, revalidate: 60 };
+    const projects = await fetchPublishedProjects();
+    const index = projects.findIndex((project) => project.id === params.id);
+    if (index < 0) return { notFound: true, revalidate: 60 };
+    const next = projects[(index + 1) % projects.length];
     return {
-      props: { project },
+      props: {
+        project: projects[index],
+        nextProject: projects.length > 1 ? projectSummary(next) : null,
+      },
       revalidate: 60,
     };
   } catch (e) {

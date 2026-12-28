@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
 import SEO from './SEO';
 
 type Props = {
@@ -24,17 +23,16 @@ export default function LegalPage({ title, description, updated, children }: Pro
     <>
       <SEO title={title} description={description} />
       <article className="page-width legal-page">
-        <header className="page-heading">
+        <header>
           <h1>{title}</h1>
-          <p>Dernière mise à jour : {updated}</p>
+          <p className="lede">Dernière mise à jour : {updated}</p>
         </header>
-        {children}
-        <footer className="legal-back">
-          <Link className="text-link" href="/">
-            <ArrowLeft size={16} aria-hidden="true" />
+        <div className="panel">
+          {children}
+          <Link className="button button-navy" href="/">
             Retour à l’accueil
           </Link>
-        </footer>
+        </div>
       </article>
     </>
   );

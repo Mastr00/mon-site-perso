@@ -1,64 +1,72 @@
 .contact-layout {
   display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: clamp(28px, 8vw, 128px);
-}
-address {
-  font-style: normal;
-}
-address > span {
-  display: block;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: 48px 64px;
+  padding-block: 56px;
 }
 .contact-layout address {
-  margin-top: 22px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 2px;
-  color: var(--quiet);
-  font-size: 14px;
+  margin-top: 28px;
+  font-size: 20px;
   font-style: normal;
 }
 .response-time {
-  margin-top: 14px;
-  font-family: var(--font-jetbrains), monospace;
-  font-size: 12px;
+  color: var(--orange-soft);
+}
+.contact-layout .drawing,
+.contact-success .drawing {
+  width: 220px;
+  margin-top: 36px;
 }
 .contact-form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px 18px;
-  align-content: start;
-  padding-top: 8px;
+  gap: 22px;
 }
 .form-wide {
-  grid-column: 1/-1;
+  grid-column: 1 / -1;
 }
 .contact-form label {
   display: block;
-  margin-bottom: 7px;
-  font-size: 14px;
+  margin-bottom: 6px;
+  font-weight: 600;
 }
-.contact-form input:not(.sr-only),
-.contact-form textarea {
+.contact-form :is(input:not(.sr-only), textarea) {
+  display: block;
   width: 100%;
-  padding: 11px 12px;
-  border: 1px solid var(--quiet);
-  border-radius: 2px;
-  background: var(--sheet);
-  font-size: 16px;
+  padding: 11px 16px;
+  border: 2px solid var(--navy);
+  border-radius: 12px;
+  background: #fff;
 }
 .contact-form textarea {
   resize: vertical;
 }
+.contact-form ::placeholder {
+  color: #5d688a;
+}
 .contact-form [aria-invalid='true'] {
-  border-color: var(--accent);
+  border-color: var(--danger);
 }
 .field-error {
-  color: var(--accent);
-  font-size: 14px;
-  margin-top: 4px;
+  margin-top: 6px;
+  color: var(--danger);
+  font-size: 16px;
 }
-.contact-success .text-link {
-  margin-top: 24px;
+.contact-success {
+  padding-block: 56px;
+}
+@media (max-width: 800px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 32px;
+  }
+}
+@media (max-width: 480px) {
+  .contact-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

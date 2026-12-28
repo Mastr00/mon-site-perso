@@ -1,0 +1,51 @@
+.drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.sticker-edge * {
+  stroke: var(--cream);
+  stroke-width: 11;
+  stroke-linejoin: round;
+}
+.move {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.move-look {
+  transform-origin: 50% 100%;
+}
+.drawing-link:is(:hover, :focus-visible) .move-slide {
+  transform: translate(14px, -16px);
+}
+.drawing-link:is(:hover, :focus-visible) .move-spin {
+  transform: rotate(45deg);
+}
+.drawing-link:is(:hover, :focus-visible) .move-look {
+  transform: rotate(-12deg);
+}
+.drawing-link:is(:hover, :focus-visible) .move-tilt {
+  transform: rotate(9deg);
+}
+.drawing-link:is(:hover, :focus-visible) .move-grow {
+  transform: scale(1.07);
+}
+.cable {
+  display: block;
+  width: 100%;
+  height: 90px;
+}
+.unplugged {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.unplugged text {
+  fill: var(--cream);
+  font-size: 210px;
+  font-weight: 700;
+  letter-spacing: -8px;
+}

@@ -23,34 +23,23 @@ export const fr = {
   },
   // Navigation
   nav: {
-    home: 'Accueil',
+    home: 'accueil',
     portfolio: 'Projets',
     cv: 'CV',
-    blog: 'Blog',
     contact: 'Contact',
-    dashboard: 'Tableau de bord',
+    dashboard: 'Admin',
     login: 'Se connecter',
     logout: 'Se déconnecter',
     navigation: 'Navigation principale',
-    openMenu: 'Ouvrir le menu',
-    closeMenu: 'Fermer le menu',
-    lightTheme: 'Activer le thème clair',
-    darkTheme: 'Activer le thème sombre',
   },
   // Home Page
   home: {
-    discipline: 'Électronique et systèmes embarqués',
+    greeting: 'Bonjour, moi c’est Mehdi Mamdouh. Je fabrique des objets électroniques.',
     intro:
-      'Élève ingénieur à Polytech Nice Sophia et FabLab manager à l’Université Côte d’Azur, je conçois des objets électroniques du montage jusqu’au code. Je cherche un stage ou une alternance en systèmes embarqués.',
+      'Je suis élève ingénieur à Polytech Nice Sophia, et je m’occupe d’un FabLab à l’Université Côte d’Azur.',
     heroBtn: 'Voir mes projets',
     cvBtn: 'Télécharger mon CV',
     contactBtn: 'M’écrire',
-    trailCaption: 'Prototype sur plaque d’essai',
-    screenNote: 'Écran TFT de 2 pouces',
-    trailAlt:
-      'Le montage TrailNav avec son écran, son antenne et ses fils de connexion sur une plaque d’essai.',
-    selection: 'Quelques projets',
-    allProjects: 'Tous les projets',
   },
   // Portfolio
   portfolio: {
@@ -110,12 +99,12 @@ export const fr = {
     download: 'Télécharger le CV (PDF)',
     print: 'Imprimer',
     role: 'Élève ingénieur',
-    objective: 'Recherche de stage ou d’alternance',
+    objective: 'à la recherche d’un stage ou d’une alternance',
     bio: 'En première année du cycle ingénieur à Polytech Nice Sophia, je recherche un stage ou une alternance en industrie ou en R&D. Mes projets associent conception électronique, programmation embarquée et prototypage rapide. Je m’intéresse aussi aux objets connectés et au développement web full stack.',
     skills: 'Compétences',
     languages: 'Langues',
-    interests: 'Centres d’intérêt',
-    interestsList: 'Photographie, cyclisme et peinture.',
+    interests: 'Quand je ne soude pas',
+    hobbies: { camera: 'Photographie', bike: 'Cyclisme', palette: 'Peinture' },
     licenseType: 'Permis B',
     experience: 'Expérience professionnelle',
     education: 'Formation',
@@ -205,7 +194,10 @@ export const fr = {
   },
   // Footer
   footer: {
-    email: 'E-mail',
+    homeCall: 'Je cherche un stage ou une alternance en systèmes embarqués.',
+    projectsCall: 'Une question sur un montage ?',
+    cvCall: 'Mon profil vous intéresse ?',
+    nextProject: 'Projet suivant :',
     rights: 'Tous droits réservés.',
     by: 'par',
     easterEggTitle: 'Bien joué !',

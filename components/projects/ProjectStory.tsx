@@ -1,8 +1,8 @@
 import { SITE_URL, PERSON_ID } from '@/lib/site';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { ArrowLeft, ArrowUpRight, Github } from 'lucide-react';
-import { projectText, projectTitle } from '@/lib/projects/presentation';
+import { ProjectSticker } from '@/components/drawings/ProjectDrawing';
+import { projectPhoto, projectText, projectTitle } from '@/lib/projects/presentation';
 import ProjectViewer from '@/components/projects/ProjectViewer';
 import ProjectVideo from '@/components/projects/ProjectVideo';
 import { readProjectAsset, readProjectVideo } from '@/lib/projects/media';
@@ -18,9 +18,10 @@ export default function ProjectStory({ project }: { project: Project }) {
   if (!project) return <div>{t.portfolio.notFound}</div>;
 
   const cleanTitle = projectTitle(project, locale);
+  const photo = projectPhoto(project);
   const descStr = projectText(project.descShort, locale);
   const projectUrl = `${SITE_URL}/projects/${encodeURIComponent(project.id)}`;
-  const projectImage = readProjectAsset(project.image)?.href;
+  const projectImage = readProjectAsset(photo)?.href;
   const seoDescription = descStr || projectText(project.desc, locale);
   const video = readProjectVideo(project.video ?? '');
   const metrics = project.metrics ?? [];
@@ -31,7 +32,7 @@ export default function ProjectStory({ project }: { project: Project }) {
         title={`${cleanTitle} – Mehdi Mamdouh`}
         locale={locale}
         description={seoDescription}
-        image={project.image}
+        image={photo}
         url={projectUrl}
         keywords={[
           cleanTitle,
@@ -63,33 +64,42 @@ export default function ProjectStory({ project }: { project: Project }) {
       />
 
       <article className="page-width project-story">
-        <Link className="text-link back-link" href={categoryUrl(readCategory(query.categorie))}>
-          <ArrowLeft size={16} aria-hidden="true" />
+        <Link className="text-link" href={categoryUrl(readCategory(query.categorie))}>
           {t.portfolio.back}
         </Link>
         <div className="story-cover">
-          <header className="story-head">
-            <div className="page-heading">
-              <h1>{cleanTitle}</h1>
-              <p>{descStr}</p>
-            </div>
-            <div className="story-actions">
+          <header>
+            <h1>{cleanTitle}</h1>
+            <p className="lede">{descStr}</p>
+            <div className="actions">
               {project.demo && project.demo !== '#' && (
-                <a className="ink-button" href={project.demo} target="_blank" rel="noreferrer">
+                <a
+                  className="button button-orange"
+                  href={project.demo}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   {t.portfolio.demo}
-                  <ArrowUpRight size={16} />
                 </a>
               )}
               {project.repo && (
-                <a className="text-link" href={project.repo} target="_blank" rel="noreferrer">
-                  <Github size={16} />
+                <a
+                  className="button button-line"
+                  href={project.repo}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   {t.portfolio.sourceCode}
                 </a>
               )}
             </div>
           </header>
-          {project.image && (
-            <ProjectViewer key={project.id} src={project.image} title={cleanTitle} />
+          {photo ? (
+            <ProjectViewer key={project.id} src={photo} title={cleanTitle} />
+          ) : (
+            <div className="work-cover is-drawn">
+              <ProjectSticker id={project.id} />
+            </div>
           )}
         </div>
         {metrics.length > 0 && (
@@ -103,15 +113,7 @@ export default function ProjectStory({ project }: { project: Project }) {
           </dl>
         )}
         <div className="story-body">
-          <aside>
-            <h2>{t.portfolio.hardware}</h2>
-            <ul>
-              {[...new Set([...project.hardware, ...project.tags])].map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </aside>
-          <div>
+          <div className="story-steps">
             {(['idea', 'challenges', 'solution'] as const).map((key) => {
               const copy = projectText(project[key], locale);
               return (
@@ -143,6 +145,14 @@ export default function ProjectStory({ project }: { project: Project }) {
               </section>
             )}
           </div>
+          <aside className="panel">
+            <h2>{t.portfolio.hardware}</h2>
+            <ul>
+              {[...new Set([...project.hardware, ...project.tags])].map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </aside>
         </div>
       </article>
     </>

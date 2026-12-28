@@ -1,86 +1,38 @@
-import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { useUser } from '@auth0/nextjs-auth0/client';
-import { Menu, X } from 'lucide-react';
-import ThemeToggle from './ThemeToggle';
-import LanguageToggle from './LanguageToggle';
+import { Logo } from '@/components/drawings/SiteDrawings';
 import { useLanguage } from '@/context/LanguageContext';
+import LanguageToggle from './LanguageToggle';
 
 export default function NavBar() {
   const { user } = useUser();
   const { t } = useLanguage();
-  const [isOpen, setOpen] = useState(false);
-  const menuButton = useRef<HTMLButtonElement>(null);
-  const menu = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (isOpen) menu.current?.querySelector('a')?.focus();
-  }, [isOpen]);
   const { pathname } = useRouter();
   const links = [
-    { href: '/', label: t.nav.home },
     { href: '/portfolio', label: t.nav.portfolio },
     { href: '/cv', label: t.nav.cv },
     { href: '/contact', label: t.nav.contact },
   ];
   if (user) links.push({ href: '/dashboard', label: t.nav.dashboard });
+
+  function current(href: string) {
+    if (pathname === href) return 'page';
+    return href === '/portfolio' && pathname === '/projects/[id]' ? 'location' : undefined;
+  }
+
   return (
-    <header
-      className="masthead"
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
-      }}
-      onKeyDown={(event) => {
-        if (event.key === 'Escape' && isOpen) {
-          setOpen(false);
-          menuButton.current?.focus();
-        }
-      }}
-    >
-      <nav className="page-width masthead-inner" aria-label={t.nav.navigation}>
-        <Link
-          href="/"
-          className="wordmark"
-          aria-label={`MMSA.app — ${t.nav.home}`}
-          onClick={() => setOpen(false)}
-        >
-          <Image src="/logo.png" width={32} height={32} alt="" priority />
-          MMSA<span>.</span>app
-        </Link>
-        <div ref={menu} className={`nav-links ${isOpen ? 'is-open' : ''}`} id="site-menu">
-          {links.map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              onClick={() => setOpen(false)}
-              aria-current={
-                pathname === href
-                  ? 'page'
-                  : href === '/portfolio' && pathname === '/projects/[id]'
-                    ? 'location'
-                    : undefined
-              }
-            >
-              {label}
-            </Link>
-          ))}
-        </div>
-        <div className="nav-tools">
-          <LanguageToggle />
-          <ThemeToggle />
-          <button
-            ref={menuButton}
-            className="menu-toggle"
-            type="button"
-            aria-label={isOpen ? t.nav.closeMenu : t.nav.openMenu}
-            aria-expanded={isOpen}
-            aria-controls="site-menu"
-            onClick={() => setOpen(!isOpen)}
-          >
-            {isOpen ? <X size={21} /> : <Menu size={21} />}
-          </button>
-        </div>
+    <header className="page-width masthead">
+      <Link href="/" className="masthead-logo" aria-label={`Mehdi Mamdouh, ${t.nav.home}`}>
+        <Logo />
+      </Link>
+      <nav aria-label={t.nav.navigation}>
+        {links.map(({ href, label }) => (
+          <Link key={href} href={href} aria-current={current(href)}>
+            {label}
+          </Link>
+        ))}
+        <LanguageToggle />
       </nav>
     </header>
   );

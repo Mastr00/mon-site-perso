@@ -8,7 +8,7 @@ Du premier montage au code source, j’y documente mes prototypes avec des photo
 
 [![La CI sur main](https://github.com/Mastr00/mon-site-perso/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Mastr00/mon-site-perso/actions/workflows/ci.yml)
 
-[![L’accueil du portfolio en thème sombre, avec la photo annotée du prototype TrailNav sur plaque d’essai](docs/images/accueil.webp)](https://mmsa.app/)
+[![L’accueil du portfolio sur fond bleu marine, avec un dessin par projet reliés entre eux par trois fils de couleur](docs/images/accueil.webp)](https://mmsa.app/)
 
 ## Projets à découvrir
 
@@ -18,7 +18,7 @@ Du premier montage au code source, j’y documente mes prototypes avec des photo
 | [Station météo connectée](https://mmsa.app/projects/esp32-weather) | Une station sur ESP32-S3 qui mesure la température et l’humidité, avec un écran OLED et un module GPS. |
 | [IA-Cam](https://mmsa.app/projects/ia-cam)                         | Une caméra sur servomoteurs qui suit un visage à l’aide d’OpenCV.                                      |
 
-Le site est disponible en français et en anglais, avec un thème clair et un thème sombre. Les fiches peuvent inclure une vidéo ou un GIF, un schéma électronique et des chiffres clés. Le CV se télécharge en PDF dans les deux langues.
+Le site est disponible en français et en anglais. Les fiches peuvent inclure une vidéo ou un GIF, un schéma électronique et des chiffres clés. Le CV se télécharge en PDF dans les deux langues.
 
 ## Lancer le site en local
 
@@ -48,7 +48,9 @@ Sur une nouvelle base, préparez d’abord la table `public.projects` d’après
 
 ### Gérer les projets
 
-Le logo du pied de page ouvre la connexion. Le tableau de bord permet de créer un brouillon, de choisir son ordre d’affichage, de renseigner la fiche dans les deux langues et de la publier. Les chiffres clés se saisissent à raison d’une ligne par mesure.
+Le logo du pied de page ouvre la connexion. Le tableau de bord permet de créer un brouillon, de choisir son ordre d’affichage, de renseigner la fiche dans les deux langues et de la publier. Un nouveau projet reçoit automatiquement un dessin de carte électronique. Pour lui donner son propre dessin, ajoutez-le dans [`projectDrawings.tsx`](components/drawings/projectDrawings.tsx) avec le même identifiant.
+
+Les chiffres clés se saisissent à raison d’une ligne par mesure.
 
 ```text
 12 h | Autonomie | Battery life
@@ -60,6 +62,7 @@ Le site utilise **Next.js 15** (Pages Router), **React 18**, **TypeScript 6** et
 
 ```text
 pages/                 Pages publiques et routes API
+components/drawings/   Dessins des projets et logo
 components/layout/     Navigation, pied de page et SEO
 components/projects/   Cartes, fiches et affichage des médias
 components/dashboard/  Liste, éditeur et requêtes du tableau de bord

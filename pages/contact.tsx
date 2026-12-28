@@ -2,7 +2,7 @@ import { SITE_EMAIL, MAIL_LINK, LINKEDIN_URL } from '@/lib/site';
 import Link from 'next/link';
 import SEO from '@/components/layout/SEO';
 import { useForm, ValidationError } from '@formspree/react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { Envelope } from '@/components/drawings/SiteDrawings';
 import { useLanguage } from '../context/LanguageContext';
 import { useState, type ChangeEvent } from 'react';
 
@@ -20,33 +20,33 @@ export default function Contact() {
     <>
       <SEO {...t.seo.contact} locale={locale} />
       {state.succeeded ? (
-        <section className="page-width contact-success page-heading" role="status">
+        <section className="page-width contact-success" role="status">
           <h1>{t.contact.successTitle}</h1>
-          <p>{t.contact.successText}</p>
-          <Link className="text-link" href="/">
+          <p className="lede">{t.contact.successText}</p>
+          <Link className="button button-orange" href="/">
             {t.contact.backHome}
           </Link>
+          <Envelope />
         </section>
       ) : (
         <section className="page-width contact-layout">
-          <header className="page-heading">
+          <header>
             <h1>{t.contact.title}</h1>
-            <p>{t.contact.subtitle}</p>
+            <p className="lede">{t.contact.subtitle}</p>
             <address>
               <a className="text-link" href={MAIL_LINK}>
-                <span>{SITE_EMAIL}</span>
-                <ArrowUpRight size={16} />
+                {SITE_EMAIL}
               </a>
               <a className="text-link" href={LINKEDIN_URL} target="_blank" rel="noreferrer">
-                <span>LinkedIn</span>
-                <ArrowUpRight size={16} />
+                LinkedIn
               </a>
               <span>Nice, France</span>
               <span className="response-time">{t.contact.responseTime}</span>
             </address>
+            <Envelope />
           </header>
           <form
-            className="contact-form"
+            className="panel contact-form"
             onSubmit={(event) => {
               const invalidField = fields.find(isInvalid);
               if (invalidField) {
@@ -87,7 +87,7 @@ export default function Contact() {
                 >
                   <label htmlFor={field}>{t.contact[`${field}Label`]}</label>
                   {field === 'message' ? (
-                    <textarea {...props} rows={5} />
+                    <textarea {...props} rows={7} placeholder={t.contact.messagePlaceholder} />
                   ) : (
                     <input
                       {...props}
@@ -105,9 +105,8 @@ export default function Contact() {
               );
             })}
             <div className="form-wide">
-              <button type="submit" className="ink-button" disabled={state.submitting}>
+              <button type="submit" className="button button-navy" disabled={state.submitting}>
                 {state.submitting ? t.contact.sending : t.contact.sendBtn}
-                <ArrowRight size={17} aria-hidden="true" />
               </button>
               {state.errors && (
                 <p className="field-error" role="alert">

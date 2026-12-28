@@ -3,101 +3,112 @@
     size: A4;
     margin: 13mm 14mm;
   }
+  :root {
+    --cream-line: #c9d1e3;
+    color-scheme: light;
+  }
   .masthead,
+  .cable,
   .site-footer,
-  .resume-actions,
-  .resume-columns .resume-project-link,
-  .resume-header .discipline {
+  .easter-egg,
+  .resume .actions,
+  .resume-projects > .text-link,
+  .resume-hobbies .drawing {
     display: none;
   }
   html,
-  html.dark,
-  body {
-    --ink: #14365e;
-    --quiet: #243648;
-    --rule: #a7b9cd;
+  body,
+  .panel {
     background: white;
-    color: var(--ink);
+    color: var(--navy);
+  }
+  .page-width {
+    width: 100%;
+  }
+  .panel {
+    padding: 0;
   }
   .resume {
-    width: 100%;
     padding: 0;
-    font-size: 9.5pt;
+    font-size: 9.6pt;
+    line-height: 1.3;
   }
   .resume-header {
+    flex-flow: row-reverse nowrap;
+    gap: 6mm;
     margin-bottom: 3mm;
+    padding-bottom: 3mm;
+    border-bottom: 1mm solid var(--orange);
   }
   .resume-header img {
-    width: 16mm;
+    width: 20mm;
+    height: 24mm;
+    border: 0;
+    border-radius: 2mm;
   }
-  .resume-header h1 {
-    font-size: 27pt;
+  .resume h1 {
+    font-size: 30pt;
   }
-  .resume-header .page-heading > p {
+  .resume .lede {
     max-width: none;
-    margin-top: 1.5mm;
-    font-size: 12pt;
+    margin-top: 1mm;
+    font-size: 13pt;
   }
-  .resume-intro {
-    padding-block: 3mm;
-  }
-  .resume-intro > p {
-    max-width: none;
-    font-size: inherit;
-    line-height: 1.4;
-  }
-  .resume-columns {
-    display: grid;
+  .resume-sheet {
     grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-    gap: 3mm 6mm;
-    padding-top: 4mm;
+    gap: 0 8mm;
   }
-  .resume-columns section + section {
-    padding-top: 2mm;
-    margin-top: 2.5mm;
+  .resume-bio {
+    font-size: inherit;
   }
-  .resume-columns section > div + div,
-  .resume-columns dl > div + div {
+  .resume-sheet section + section,
+  .resume-bio + section,
+  .resume-projects,
+  .resume-hobbies {
+    margin-top: 3.4mm;
+  }
+  .resume section h2 {
+    margin-bottom: 1.5mm;
+    font-size: 14pt;
+    break-after: avoid;
+  }
+  .resume h3,
+  .resume-projects dt {
+    font-size: 10.4pt;
+  }
+  .resume-sheet section > div + div {
     margin-top: 2mm;
   }
-  .resume-columns h2,
-  .resume-columns aside h2 {
-    font-size: 13pt;
-    margin-bottom: 2mm;
-    break-after: avoid;
+  .resume-sheet dl > div + div {
+    margin-top: 1.2mm;
   }
-  .resume-columns h3 {
-    font-size: 10.5pt;
-    margin-block: 0.6mm;
-    break-after: avoid;
-  }
-  .resume-columns :is(p, li, dt, dd, address) {
-    line-height: 1.35;
-  }
-  .resume-columns .date-line {
-    font-size: 8pt;
-  }
-  .resume-columns ul {
+  .resume-sheet ul {
     margin-top: 1mm;
   }
-  .resume-columns li + li {
-    margin-top: 0.5mm;
+  .resume-sheet li,
+  .resume-sheet .resume-languages > div {
+    padding-block: 0.3mm;
   }
-  .resume-projects {
-    padding-top: 3mm;
+  .resume-sheet .text-link {
+    display: inline;
+    padding: 0;
+    text-decoration: none;
   }
   .resume-projects dl {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2mm 7mm;
+    gap: 2mm 8mm;
+    margin: 0;
   }
-  .resume-columns address .text-link {
-    display: inline;
-    min-height: 0;
+  .resume-hobbies ul {
+    display: flex;
+    gap: 6mm;
+  }
+  .resume-hobbies li {
     font-size: inherit;
-    text-decoration: none;
+    font-weight: 500;
   }
-  .resume-columns section > div,
-  .resume-columns dl > div {
+  .resume section > div,
+  .resume dl > div {
     break-inside: avoid;
   }
 }

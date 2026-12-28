@@ -1,148 +1,138 @@
 @tailwind base;
-@tailwind components;
 @tailwind utilities;
 
 :root {
-  --paper: #f4f8fc;
-  --ink: #142e50;
-  --quiet: #435c75;
-  --rule: #afc4d9;
-  --wash: #e4eef9;
-  --sheet: #fafcff;
-  --grid: rgb(36 104 172 / 7%);
-  --accent-rgb: 22 86 165;
-  --accent: rgb(var(--accent-rgb));
-  color-scheme: light;
-}
-html.dark {
-  --paper: #101f36;
-  --ink: #eef6ff;
-  --quiet: #bdcfe2;
-  --rule: #415e7e;
-  --wash: #1b3452;
-  --sheet: #152940;
-  --grid: rgb(110 173 229 / 8%);
-  --accent-rgb: 98 196 248;
+  --navy: #10214f;
+  --navy-line: #1d3670;
+  --cream: #fff3dc;
+  --cream-line: #e3d3b2;
+  --orange: #ff8b3d;
+  --orange-soft: #ffc48f;
+  --ink: #0a1230;
+  --link: #1d4bb8;
+  --danger: #b3172b;
+  --focus: var(--cream);
   color-scheme: dark;
 }
 @layer base {
   html {
-    scrollbar-gutter: stable;
-  }
-  html,
-  body {
-    min-height: 100%;
-    background: var(--paper);
-    color: var(--ink);
+    overflow-y: scroll;
+    background: var(--navy);
   }
   body {
-    @apply font-sans antialiased;
-    background-image:
-      linear-gradient(to right, var(--grid) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-    background-size: 24px 24px;
+    background: var(--navy) url('/motifs/circuit-marine.svg');
+    color: var(--cream);
+    font:
+      500 18px/1.5 var(--font-gabarito),
+      system-ui,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
   ::selection {
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--orange);
+    color: var(--navy);
   }
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 3px solid var(--focus);
     outline-offset: 4px;
+  }
+  h1,
+  h2 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(42px, 6vw, 76px);
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    overflow-wrap: break-word;
+  }
+  h2 {
+    font-size: 30px;
   }
 }
 .page-width {
-  width: min(1192px, calc(100% - clamp(40px, 9vw, 128px)));
+  width: min(1120px, 100% - 48px);
   margin-inline: auto;
 }
-.masthead {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  background: var(--paper);
-  border-bottom: 1px solid var(--rule);
+.lede {
+  max-width: 46ch;
+  margin-top: 20px;
+  font-size: clamp(19px, 1.7vw, 21px);
+  line-height: 1.45;
 }
-.masthead-inner {
-  min-height: 70px;
+.actions {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
 }
-.wordmark,
-.nameplate,
-.page-heading h1,
-.section-heading h2,
-.work-heading :is(h2, h3),
-.story-body h2,
-.resume-columns h2,
-.legal-page h2,
-.easter-egg h2 {
-  font-family: var(--font-jetbrains), ui-monospace, monospace;
+.lede + .actions,
+.lede + .button {
+  margin-top: 30px;
+}
+.button {
+  display: inline-block;
+  padding: 13px 26px;
+  border-radius: 99px;
   font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
 }
-.wordmark {
-  display: inline-flex;
-  align-items: center;
-  font-size: 20px;
-  line-height: 1;
-  letter-spacing: -0.045em;
+.button:disabled {
+  opacity: 0.6;
 }
-.wordmark span {
-  color: var(--accent);
+.button-orange {
+  background: var(--orange);
+  color: var(--navy);
 }
-.wordmark img {
-  margin-right: 9px;
-  border-radius: 4px;
+.button-orange:hover {
+  background: var(--orange-soft);
 }
-.nav-links,
-.nav-tools,
-.footer-inner,
-.footer-inner > div {
-  display: flex;
-  align-items: center;
+.button-navy {
+  background: var(--navy);
+  color: #fff;
 }
-.nav-links {
-  gap: clamp(14px, 2.5vw, 38px);
+.button-navy:hover:enabled,
+a.button-navy:hover {
+  background: #1f3f94;
 }
-.nav-links > a {
-  padding-block: 10px;
-  font-size: 14px;
-  color: var(--quiet);
+.button-line {
+  box-shadow: inset 0 0 0 2px currentColor;
 }
-.nav-links > a[aria-current] {
-  color: var(--ink);
+.button-line:hover {
+  box-shadow: inset 0 0 0 4px currentColor;
+}
+.text-link {
+  display: inline-block;
+  padding-block: 9px;
   text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-underline-offset: 8px;
-  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  overflow-wrap: anywhere;
 }
-.nav-tools {
-  gap: 2px;
+.text-link:hover {
+  text-decoration-thickness: 3px;
 }
-.lang-toggle,
-.theme-toggle,
-.menu-toggle {
-  width: 40px;
-  height: 44px;
-  display: inline-grid;
-  place-items: center;
+.panel {
+  --focus: var(--link);
+  padding: clamp(28px, 4.4vw, 56px) clamp(22px, 4.4vw, 56px);
+  border-radius: 24px;
+  background: var(--cream);
+  color: var(--navy);
+  color-scheme: light;
 }
-.lang-toggle {
-  font:
-    500 12px var(--font-jetbrains),
-    monospace;
+.photo-frame {
+  position: relative;
+  overflow: hidden;
+  border: 6px solid var(--cream);
+  border-radius: 20px;
+  background: var(--navy-line);
 }
-.menu-toggle {
-  display: none;
-}
-.nav-links a:hover,
-.nav-tools button:hover,
-.footer-inner a:hover,
-.work-meta a:hover {
-  color: var(--accent);
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -150,122 +140,4 @@ html.dark {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-.discipline,
-.date-line,
-.work-meta,
-.bench-figure figcaption {
-  font-family: var(--font-jetbrains), monospace;
-}
-
-.discipline {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  color: var(--accent);
-  font-size: clamp(10px, 0.92vw, 13px);
-  letter-spacing: 0.075em;
-  text-transform: uppercase;
-}
-
-.discipline::before {
-  content: '';
-  width: 28px;
-  height: 2px;
-  background: currentColor;
-  flex-shrink: 0;
-}
-
-.intro-text,
-.page-heading > p:not(.discipline),
-.resume-intro > p {
-  font-size: clamp(16px, 1.35vw, 20px);
-  line-height: 1.6;
-  color: var(--quiet);
-  max-width: 46ch;
-}
-
-.intro-actions,
-.story-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px 26px;
-}
-
-.ink-button,
-.text-link {
-  display: inline-flex;
-  gap: 10px;
-  align-items: center;
-  justify-content: center;
-  width: fit-content;
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.ink-button {
-  min-height: 45px;
-  background: var(--accent);
-  color: var(--paper);
-  border-radius: 3px;
-  padding: 10px 18px;
-}
-
-.ink-button:hover {
-  background: var(--ink);
-}
-
-.ink-button:disabled {
-  opacity: 0.65;
-}
-
-.text-link {
-  min-height: 40px;
-  text-decoration: underline;
-  text-decoration-color: var(--rule);
-  text-underline-offset: 5px;
-}
-
-.text-link:hover {
-  color: var(--accent);
-  text-decoration-color: currentColor;
-}
-
-.home-projects,
-.archive-tools,
-.story-body,
-.resume-intro,
-.resume-columns,
-.site-footer {
-  border-top: 1px solid var(--rule);
-}
-
-.work-card > p,
-.story-body p,
-.resume-columns p,
-.resume-columns li,
-.resume-columns dd {
-  color: var(--quiet);
-  line-height: 1.65;
-}
-
-.archive,
-.resume,
-.contact-layout,
-.contact-success,
-.project-story {
-  padding-block: clamp(40px, 5vw, 74px) clamp(56px, 7vw, 100px);
-}
-
-.page-heading h1 {
-  font-size: clamp(38px, 5.3vw, 74px);
-  letter-spacing: -0.045em;
-  line-height: 1.08;
-  overflow-wrap: anywhere;
-}
-
-.page-heading > p:not(.discipline) {
-  margin-top: 16px;
 }

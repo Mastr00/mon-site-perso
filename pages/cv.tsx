@@ -1,7 +1,7 @@
 import { SITE_URL, SITE_EMAIL, MAIL_LINK, GITHUB_URL, LINKEDIN_URL } from '@/lib/site';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Download, Printer } from 'lucide-react';
+import { HobbyDrawing, type Hobby } from '@/components/drawings/SiteDrawings';
 import { useLanguage } from '../context/LanguageContext';
 import SEO from '@/components/layout/SEO';
 
@@ -14,30 +14,32 @@ export default function CV() {
 
       <article className="page-width resume">
         <header className="resume-header">
-          <div className="page-heading">
-            <p className="discipline">{t.nav.cv}</p>
-            <h1>Mehdi Mamdouh</h1>
-            <p>
-              {t.cv.role} · {t.cv.objective}
-            </p>
-          </div>
-          <Image src="/images/profile.jpeg" alt="Mehdi Mamdouh" width={114} height={138} priority />
-        </header>
-        <div className="resume-intro">
-          <p>{t.cv.bio}</p>
-          <div className="resume-actions">
-            <a className="text-link" href={`/cv/mehdi-mamdouh-${locale}.pdf`} download>
-              <Download size={16} aria-hidden="true" />
-              {t.cv.download}
-            </a>
-            <button type="button" className="text-link" onClick={() => window.print()}>
-              <Printer size={16} aria-hidden="true" />
-              {t.cv.print}
-            </button>
-          </div>
-        </div>
-        <div className="resume-columns">
+          <Image
+            className="photo-frame"
+            src="/images/profile.jpeg"
+            alt="Mehdi Mamdouh"
+            width={220}
+            height={260}
+            priority
+          />
           <div>
+            <h1>Mehdi Mamdouh</h1>
+            <p className="lede">
+              {t.cv.role}, {t.cv.objective}
+            </p>
+            <div className="actions">
+              <a className="button button-orange" href={`/cv/mehdi-mamdouh-${locale}.pdf`} download>
+                {t.cv.download}
+              </a>
+              <button type="button" className="button button-line" onClick={() => window.print()}>
+                {t.cv.print}
+              </button>
+            </div>
+          </div>
+        </header>
+        <div className="panel resume-sheet">
+          <div>
+            <p className="resume-bio">{t.cv.bio}</p>
             <section>
               <h2>{t.cv.education}</h2>
               {t.cv.educationList.map((edu) => (
@@ -113,26 +115,33 @@ export default function CV() {
                 ))}
               </dl>
             </section>
-            <section>
-              <h2>{t.cv.interests}</h2>
-              <p>{t.cv.interestsList}</p>
-            </section>
           </aside>
-          <section className="resume-projects" aria-labelledby="cv-projects">
-            <h2 id="cv-projects">{t.cv.projectsHeading}</h2>
-            <dl>
-              {t.cv.projects.map((project) => (
-                <div key={project.title}>
-                  <dt>{project.title}</dt>
-                  <dd>{project.description}</dd>
-                </div>
-              ))}
-            </dl>
-            <Link className="text-link resume-project-link" href="/portfolio">
-              {t.home.heroBtn}
-            </Link>
-          </section>
         </div>
+        <section className="resume-projects" aria-labelledby="cv-projects">
+          <h2 id="cv-projects">{t.cv.projectsHeading}</h2>
+          <dl>
+            {t.cv.projects.map((project) => (
+              <div key={project.title}>
+                <dt>{project.title}</dt>
+                <dd>{project.description}</dd>
+              </div>
+            ))}
+          </dl>
+          <Link className="text-link" href="/portfolio">
+            {t.home.heroBtn}
+          </Link>
+        </section>
+        <section className="resume-hobbies" aria-labelledby="cv-hobbies">
+          <h2 id="cv-hobbies">{t.cv.interests}</h2>
+          <ul>
+            {(Object.keys(t.cv.hobbies) as Hobby[]).map((name) => (
+              <li key={name}>
+                <HobbyDrawing name={name} />
+                {t.cv.hobbies[name]}
+              </li>
+            ))}
+          </ul>
+        </section>
       </article>
     </>
   );

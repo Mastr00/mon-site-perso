@@ -50,9 +50,9 @@ export default function Portfolio({ projects }: { projects: Project[] }) {
       <SEO {...t.seo.portfolio} locale={locale} />
 
       <section className="page-width archive">
-        <header className="page-heading">
+        <header>
           <h1>{t.portfolio.title}</h1>
-          <p>{t.portfolio.subtitle}</p>
+          <p className="lede">{t.portfolio.subtitle}</p>
         </header>
         <div className="archive-tools">
           <nav className="filter-bar" aria-label={t.portfolio.filterLabel}>

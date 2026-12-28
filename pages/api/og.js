@@ -4,6 +4,10 @@ export const config = {
   runtime: 'edge',
 };
 
+const NAVY = '#10214f';
+const CREAM = '#fff3dc';
+const WIRES = ['#ffd324', '#ee2f45', '#17a35a'];
+
 export default function handler(req) {
   try {
     const { searchParams } = new URL(req.url);
@@ -19,76 +23,59 @@ export default function handler(req) {
           flexDirection: 'column',
           width: '100%',
           height: '100%',
-          padding: '80px',
-          backgroundColor: '#0F172A',
-          backgroundImage:
-            'radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.15) 0, transparent 50%), radial-gradient(circle at 80% 80%, rgba(14, 165, 233, 0.1) 0, transparent 50%)',
-          fontFamily: 'monospace',
+          backgroundColor: NAVY,
+          color: CREAM,
         }}
       >
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '16px',
-            color: '#38BDF8',
-            fontSize: '32px',
-            marginBottom: '40px',
-          }}
-        >
+        <div style={{ display: 'flex', flexDirection: 'column', flex: 1, padding: '56px 72px 0' }}>
+          <svg width="116" height="100" viewBox="0 0 72 62">
+            <path
+              d="M10 52V11L36 37L62 11V52"
+              fill="none"
+              stroke={CREAM}
+              strokeWidth="10"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <circle cx="10" cy="11" r="6.5" fill={NAVY} stroke="#ff8b3d" strokeWidth="5" />
+            <circle cx="62" cy="11" r="6.5" fill={NAVY} stroke="#ff8b3d" strokeWidth="5" />
+            <circle cx="36" cy="37" r="6.5" fill={NAVY} stroke="#ff8b3d" strokeWidth="5" />
+          </svg>
           <div
             style={{
-              width: '12px',
-              height: '12px',
-              borderRadius: '999px',
-              backgroundColor: '#38BDF8',
-            }}
-          />
-          mmsa.app
-        </div>
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '24px',
-            flex: 1,
-            justifyContent: 'center',
-          }}
-        >
-          <div
-            style={{
-              fontSize: '84px',
+              marginTop: 36,
+              fontSize: title.length > 45 ? 60 : 76,
               fontWeight: 700,
-              color: '#F1F5F9',
-              lineHeight: 1.1,
-              letterSpacing: '-0.02em',
+              lineHeight: 1.08,
+              letterSpacing: '-0.03em',
             }}
           >
-            <span style={{ color: '#38BDF8' }}>&gt; </span>
             {title}
           </div>
-          <div
-            style={{
-              fontSize: '36px',
-              color: '#94A3B8',
-              lineHeight: 1.3,
-            }}
-          >
-            {subtitle}
-          </div>
+          <div style={{ marginTop: 22, fontSize: 32, lineHeight: 1.35 }}>{subtitle}</div>
         </div>
+        <svg width="1200" height="92" viewBox="0 -12 1200 92">
+          {WIRES.map((color, i) => (
+            <path
+              key={color}
+              d={`M-5 ${30 + i * 16}C250 ${-6 + i * 28} 420 ${90 - i * 20} 640 ${30 + i * 14}S1000 ${12 + i * 26} 1205 ${26 + i * 16}`}
+              fill="none"
+              stroke={color}
+              strokeWidth="7"
+            />
+          ))}
+        </svg>
         <div
           style={{
             display: 'flex',
-            justifyContent: 'space-between',
-            fontSize: '24px',
-            color: '#64748B',
-            borderTop: '1px solid rgba(56, 189, 248, 0.2)',
-            paddingTop: '24px',
+            padding: '20px 72px 24px',
+            backgroundColor: '#ff8b3d',
+            color: NAVY,
+            fontSize: 30,
+            fontWeight: 700,
           }}
         >
-          <span>Mehdi Mamdouh - Nice, France</span>
-          <span>Électronique | Systèmes embarqués</span>
+          mmsa.app
         </div>
       </div>,
       {
@@ -96,7 +83,7 @@ export default function handler(req) {
         height: 630,
       }
     );
-  } catch (e) {
+  } catch {
     return new Response('Failed to generate OG image', { status: 500 });
   }
 }

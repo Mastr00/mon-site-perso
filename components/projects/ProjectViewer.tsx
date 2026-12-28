@@ -58,7 +58,7 @@ export default function ProjectViewer({
           if (event.target === event.currentTarget) dialog.current?.close();
         }}
       >
-        <div className="photo-sheet">
+        <div className="panel photo-sheet">
           <div className="photo-toolbar">
             <h2 id={titleId}>{title}</h2>
             <button

@@ -27,6 +27,7 @@ type SEOProps = {
   url?: string;
   keywords?: string[];
   type?: 'website' | 'profile' | 'article';
+  noindex?: boolean;
   structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
 };
 
@@ -47,6 +48,7 @@ export default function SEO({
   url,
   keywords = [],
   type = 'website',
+  noindex = false,
   structuredData = [],
 }: SEOProps) {
   const router = useRouter();
@@ -155,14 +157,14 @@ export default function SEO({
       <meta name="description" content={description} />
       <meta name="keywords" content={pageKeywords.join(', ')} />
       <meta name="author" content="Mehdi Mamdouh" />
-      <meta name="robots" content="index, follow" />
-      <meta name="googlebot" content="index, follow, max-image-preview:large" />
-      <meta name="bingbot" content="index, follow, max-image-preview:large" />
+      <meta name="robots" content={noindex ? 'noindex' : 'index, follow'} />
+      {!noindex && (
+        <>
+          <meta name="googlebot" content="index, follow, max-image-preview:large" />
+          <meta name="bingbot" content="index, follow, max-image-preview:large" />
+        </>
+      )}
       <link rel="canonical" href={canonicalUrl} />
-
-      <link rel="icon" type="image/png" href="/favicon.png" />
-      <link rel="shortcut icon" type="image/png" href="/favicon.png" />
-      <link rel="apple-touch-icon" href="/favicon.png" />
 
       <meta property="og:type" content={type} />
       <meta property="og:url" content={canonicalUrl} />
