@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
+import { Sleeper } from '@/components/pixel/scenes';
 import SEO from './SEO';
 
 type Props = {
@@ -27,7 +28,8 @@ export default function LegalPage({ title, description, updated, children }: Pro
           <h1>{title}</h1>
           <p className="lede">Dernière mise à jour : {updated}</p>
         </header>
-        <div className="panel">
+        <div className="panel has-sitter">
+          <Sleeper />
           {children}
           <Link className="button button-navy" href="/">
             Retour à l’accueil

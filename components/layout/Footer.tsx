@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 import { useUser } from '@auth0/nextjs-auth0/client';
 import { ProjectSticker } from '@/components/drawings/ProjectDrawing';
 import { Cable, Logo } from '@/components/drawings/SiteDrawings';
+import { BikeRide, BulbCable, ToolboxWalk, TorchSearch, Workshop } from '@/components/pixel/scenes';
 import { useLanguage } from '@/context/LanguageContext';
 import { projectTitle, type ProjectSummary } from '@/lib/projects/presentation';
 import { GITHUB_URL, LINKEDIN_URL } from '@/lib/site';
@@ -11,7 +12,7 @@ import { GITHUB_URL, LINKEDIN_URL } from '@/lib/site';
 export default function Footer({ nextProject }: { nextProject?: ProjectSummary | null }) {
   const { t, locale } = useLanguage();
   const { user } = useUser();
-  const { pathname } = useRouter();
+  const { pathname, query } = useRouter();
   const [easterEggCount, setEasterEggCount] = useState(0);
   const [showEasterEgg, setShowEasterEgg] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -41,13 +42,16 @@ export default function Footer({ nextProject }: { nextProject?: ProjectSummary |
   if (home) {
     call = (
       <>
-        <p>{t.footer.homeCall}</p>
-        <div className="actions">
-          {contact}
-          <a className="button button-line" href={`/cv/mehdi-mamdouh-${locale}.pdf`} download>
-            {t.home.cvBtn}
-          </a>
+        <div>
+          <p>{t.footer.homeCall}</p>
+          <div className="actions">
+            {contact}
+            <a className="button button-line" href={`/cv/mehdi-mamdouh-${locale}.pdf`} download>
+              {t.home.cvBtn}
+            </a>
+          </div>
         </div>
+        <Workshop />
       </>
     );
   } else if (pathname === '/portfolio' || pathname === '/cv') {
@@ -68,6 +72,24 @@ export default function Footer({ nextProject }: { nextProject?: ProjectSummary |
     );
   }
 
+  // Le petit personnage qui se promène au-dessus du pied de page.
+  let walkOn: ReactNode = null;
+  if (pathname === '/404') walkOn = <TorchSearch />;
+  else if (pathname === '/500') walkOn = <ToolboxWalk />;
+  else if (pathname === '/projects/[id]')
+    walkOn = query.id === 'trail-gps' ? <BikeRide /> : <ToolboxWalk />;
+
+  let cable: ReactNode = <Cable />;
+  if (home) cable = null;
+  else if (pathname === '/portfolio') cable = <BulbCable />;
+  else if (walkOn)
+    cable = (
+      <div className="cable-scene">
+        <Cable />
+        {walkOn}
+      </div>
+    );
+
   return (
     <>
       {showEasterEgg && (
@@ -80,7 +102,7 @@ export default function Footer({ nextProject }: { nextProject?: ProjectSummary |
         </div>
       )}
 
-      {!home && <Cable />}
+      {cable}
       <footer className="site-footer">
         <div className="page-width">
           {call && <div className={home ? 'footer-call is-home' : 'footer-call'}>{call}</div>}

@@ -7,6 +7,7 @@ import '../styles/contact.css';
 import '../styles/resume.css';
 import '../styles/secondary.css';
 import '../styles/dashboard.css';
+import '../styles/pixel.css';
 import '../styles/print.css';
 import { UserProvider } from '@auth0/nextjs-auth0/client';
 import { Gabarito } from 'next/font/google';

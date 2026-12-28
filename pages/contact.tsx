@@ -3,6 +3,7 @@ import Link from 'next/link';
 import SEO from '@/components/layout/SEO';
 import { useForm, ValidationError } from '@formspree/react';
 import { Envelope } from '@/components/drawings/SiteDrawings';
+import { PaperPlanes } from '@/components/pixel/scenes';
 import { useLanguage } from '../context/LanguageContext';
 import { useState, type ChangeEvent } from 'react';
 
@@ -43,7 +44,10 @@ export default function Contact() {
               <span>Nice, France</span>
               <span className="response-time">{t.contact.responseTime}</span>
             </address>
-            <Envelope />
+            <div className="contact-post">
+              <Envelope />
+              <PaperPlanes />
+            </div>
           </header>
           <form
             className="panel contact-form"

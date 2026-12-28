@@ -2,6 +2,7 @@ import { SITE_URL, SITE_EMAIL, MAIL_LINK, GITHUB_URL, LINKEDIN_URL } from '@/lib
 import Image from 'next/image';
 import Link from 'next/link';
 import { HobbyDrawing, type Hobby } from '@/components/drawings/SiteDrawings';
+import { LaptopSitter } from '@/components/pixel/scenes';
 import { useLanguage } from '../context/LanguageContext';
 import SEO from '@/components/layout/SEO';
 
@@ -37,7 +38,8 @@ export default function CV() {
             </div>
           </div>
         </header>
-        <div className="panel resume-sheet">
+        <div className="panel resume-sheet has-sitter">
+          <LaptopSitter />
           <div>
             <p className="resume-bio">{t.cv.bio}</p>
             <section>

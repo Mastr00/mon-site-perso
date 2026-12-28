@@ -1,0 +1,384 @@
+/* Les petites scènes en pixel art. Un pixel dessiné mesure --px à l’écran. */
+.px-scene {
+  --px: 3px;
+  display: block;
+  flex: none;
+  width: calc(var(--w) * var(--px));
+  height: calc(var(--h) * var(--px));
+  overflow: visible;
+  pointer-events: none;
+}
+.px-scene [class*='px-'] {
+  animation: 2s step-end infinite;
+}
+.px-spot {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.px-floor {
+  bottom: 0;
+}
+/* La main, et non le milieu de la scène, se place sous l’ampoule. */
+.px-climber {
+  transform: translateX(-81%);
+}
+.cable-scene {
+  position: relative;
+}
+.cable-scene + .site-footer {
+  margin-top: 0;
+}
+.cable-scene {
+  height: 122px;
+}
+.cable-scene.has-bulbs {
+  height: 262px;
+}
+.px-search {
+  left: 8%;
+  transform: none;
+}
+.px-travel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  animation: px-travel 34s linear infinite;
+}
+.px-travel:has(.px-bike) {
+  animation-duration: 18s;
+}
+@keyframes px-travel {
+  from {
+    transform: translateX(-130px);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Le personnage */
+.px-scene .px-nod {
+  animation-name: px-nod;
+}
+@keyframes px-nod {
+  50% {
+    transform: translateY(1px);
+  }
+}
+.px-scene .px-blink {
+  animation: px-blink 4s step-end infinite;
+}
+@keyframes px-blink {
+  0% {
+    opacity: 0;
+  }
+  94% {
+    opacity: 1;
+  }
+}
+.px-scene .px-frame-a,
+.px-scene .px-frame-b {
+  animation: px-frame 0.5s step-end infinite;
+}
+.px-scene .px-frame-b {
+  animation-delay: -0.25s;
+}
+.px-scene .px-slow {
+  animation-duration: 0.8s;
+}
+.px-scene .px-frame-b.px-slow {
+  animation-delay: -0.4s;
+}
+@keyframes px-frame {
+  50% {
+    opacity: 0;
+  }
+}
+.px-scene .px-swing {
+  animation-name: px-swing;
+}
+.px-scene .px-late {
+  animation-delay: -1s;
+}
+@keyframes px-swing {
+  50% {
+    transform: translate(1px, -1px);
+  }
+}
+.px-scene .px-type {
+  animation: px-nod 0.4s step-end infinite;
+}
+.px-scene .px-type.px-late {
+  animation-delay: -0.2s;
+}
+
+/* L’atelier */
+.px-scene .px-solder {
+  animation: px-solder 3s step-end infinite;
+}
+@keyframes px-solder {
+  60% {
+    transform: translateY(-1px);
+  }
+  75% {
+    transform: translate(1px, -1px);
+  }
+  90% {
+    transform: none;
+  }
+}
+.px-scene .px-spark {
+  animation: px-frame 0.3s step-end infinite;
+}
+.px-scene .px-led {
+  animation-name: px-frame;
+}
+.px-scene .px-smoke {
+  animation: px-smoke 2.7s steps(9) infinite;
+}
+@keyframes px-smoke {
+  from {
+    opacity: 0.8;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translate(3px, -18px);
+  }
+}
+.px-scene .px-wave {
+  animation: px-wave 1.2s steps(8) infinite;
+}
+@keyframes px-wave {
+  to {
+    transform: translateX(-8px);
+  }
+}
+.px-scene .px-carriage {
+  animation: px-carriage 1.6s steps(8) infinite alternate;
+}
+@keyframes px-carriage {
+  to {
+    transform: translateX(9px);
+  }
+}
+
+/* Les ampoules */
+.px-scene .px-light {
+  animation: px-light 7s step-end infinite both;
+}
+@keyframes px-light {
+  0% {
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  6% {
+    opacity: 0;
+  }
+  8%,
+  85% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 0;
+  }
+}
+.px-scene .px-flicker {
+  animation: px-flicker 5s step-end infinite;
+}
+@keyframes px-flicker {
+  0% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  43% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  54% {
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+}
+.px-scene .px-screw {
+  animation: px-screw 0.8s step-end infinite;
+}
+@keyframes px-screw {
+  50% {
+    transform: translateX(1px);
+  }
+}
+
+/* La lampe torche */
+.px-scene .px-beam {
+  transform-origin: 26px 34px;
+  animation: px-beam 6s steps(12) infinite alternate;
+}
+@keyframes px-beam {
+  from {
+    transform: rotate(-16deg);
+  }
+  to {
+    transform: rotate(8deg);
+  }
+}
+.px-scene .px-aim {
+  animation: px-aim 12s step-end infinite;
+}
+@keyframes px-aim {
+  0% {
+    transform: translateY(-1px);
+  }
+  25%,
+  75% {
+    transform: none;
+  }
+  75% {
+    transform: translateY(-1px);
+  }
+}
+.px-scene .px-pop {
+  animation: px-pop 5s step-end infinite;
+}
+@keyframes px-pop {
+  0% {
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(1px);
+  }
+  64%,
+  95% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.px-scene .px-dream {
+  animation: px-frame 2s step-end infinite;
+}
+
+/* Les avions en papier */
+.px-scene .px-throw {
+  transform-origin: 1px 2px;
+  animation: px-throw 5s step-end infinite;
+}
+@keyframes px-throw {
+  0% {
+    transform: rotate(-60deg);
+  }
+  12% {
+    transform: none;
+  }
+  80% {
+    transform: rotate(-60deg);
+  }
+}
+.px-scene .px-fly {
+  animation: px-fly 5s steps(40) infinite;
+}
+@keyframes px-fly {
+  0%,
+  10% {
+    opacity: 1;
+    transform: translate(-3px, -8px);
+  }
+  30% {
+    transform: translate(14px, -12px);
+  }
+  50% {
+    transform: translate(28px, -7px);
+  }
+  72% {
+    opacity: 1;
+    transform: translate(46px, -18px);
+  }
+  76%,
+  84% {
+    opacity: 0;
+    transform: translate(48px, -19px);
+  }
+  85% {
+    opacity: 0;
+    transform: translate(-3px, -8px);
+  }
+  88%,
+  100% {
+    opacity: 1;
+    transform: translate(-3px, -8px);
+  }
+}
+
+/* L’emplacement des scènes dans les pages */
+.footer-call .px-workshop {
+  --px: 4px;
+}
+.contact-post {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+}
+.has-sitter {
+  position: relative;
+}
+.has-sitter > .px-sitter {
+  position: absolute;
+  right: 9%;
+  bottom: calc(100% - 9 * var(--px));
+}
+
+@media (max-width: 1100px) {
+  .footer-call .px-workshop {
+    --px: 3px;
+  }
+}
+@media (max-width: 900px) {
+  .footer-call.is-home {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 700px) {
+  .px-spot.only-wide {
+    display: none;
+  }
+  .footer-call .px-workshop {
+    --px: calc((100vw - 48px) / 124);
+    margin-top: 40px;
+  }
+  .has-sitter > .px-sitter {
+    --px: 2px;
+  }
+  .legal-page .panel.has-sitter {
+    margin-top: 80px;
+  }
+  .contact-post .px-planes {
+    --px: 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .px-travel,
+  .px-scene [class*='px-'] {
+    animation: none !important;
+  }
+  .px-travel {
+    transform: translateX(20%);
+  }
+  .px-scene :is(.px-blink, .px-frame-b, .px-smoke) {
+    opacity: 0;
+  }
+}
+@media print {
+  .px-scene,
+  .cable-scene {
+    display: none;
+  }
+}
