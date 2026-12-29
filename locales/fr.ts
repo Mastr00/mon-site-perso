@@ -153,7 +153,7 @@ export const fr = {
       {
         title: 'Fall Guard',
         description:
-          'Un accéléromètre détecte les mouvements associés à une chute. Le prototype peut alors envoyer une alerte SOS avec la position GPS.',
+          'Un ESP32-C3 surveille l’accélération pour repérer une chute, puis envoie une alerte par LoRaWAN.',
       },
       {
         title: 'IA-Cam',

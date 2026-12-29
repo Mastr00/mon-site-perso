@@ -155,7 +155,7 @@ export const en: Translations = {
       {
         title: 'Fall Guard',
         description:
-          'An accelerometer detects movements associated with a fall. The prototype can then send an SOS alert with the GPS location.',
+          'An ESP32-C3 monitors acceleration to spot a fall, then sends an alert over LoRaWAN.',
       },
       {
         title: 'IA-Cam',
