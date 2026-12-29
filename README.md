@@ -15,7 +15,7 @@ J’y documente mes prototypes avec des photos, les composants utilisés et les 
 | Projet                                                             | Montage                                                                                                |
 | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
 | [TrailNav GPS](https://mmsa.app/projects/trail-gps)                | Un compteur GPS pour le vélo et le trail, avec écran TFT, boussole et stockage sur carte microSD.      |
-| [Station météo connectée](https://mmsa.app/projects/esp32-weather) | Une station sur ESP32-S3 qui mesure la température et l’humidité, avec un écran OLED et un module GPS. |
+| [Station météo connectée](https://mmsa.app/projects/esp32-weather) | Une station sur ESP32-S3 qui mesure la température, l’humidité et la pression, avec un écran TFT.      |
 | [IA-Cam](https://mmsa.app/projects/ia-cam)                         | Une caméra sur servomoteurs qui suit un visage à l’aide d’OpenCV.                                      |
 
 ## Ce que fait le site
